@@ -372,7 +372,7 @@
 
   DG.esc = esc; DG.fold = fold; DG.titleCase = titleCase; DG.plain = plain; DG.rich = rich; DG.href = href; DG.path = P;
   DG.MON = MON; DG.MYO = MYO; DG.DAY = DAY; DG.DYO = DYO; DG.parts = parts; DG.add = add; DG.dow = dow; DG.longDate = longDate; DG.today = today; DG.bookDay = bookDay; DG.pickYear = pickYear; DG.sundayOf = sundayOf; DG.dayOfYear = dayOfYear;
-  DG.versesHtml = versesHtml; DG.refAttr = refAttr; DG.parseRefs = parseRefs; DG.lessonCard = lessonCard; DG.T = T;
+  DG.versesHtml = versesHtml; DG.refAttr = refAttr; DG.parseRefs = parseRefs; DG.lessonCard = lessonCard; DG.T = T; DG.dawn = dawn;
   DG.bookFor = function (name) { return aliases()[fold(name)] || null; };
   DG.views = { day: dayView, calendar: calendarView, lessons: lessonsView, lesson: lessonView, plan: planView, search: searchView, about: aboutView, app: appView };
   root.DG = DG;

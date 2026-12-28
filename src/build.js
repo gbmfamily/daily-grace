@@ -2,7 +2,8 @@
 /* Daily Grace: build the static site and the public JSON API.
    node src/build.js            → _site/          (the real site: one page per day and per lesson)
    node src/build.js --preview  → _preview/       (the whole thing as one page with relative files, for showing people)
-   Node 18+. No npm packages. */
+   NO_SHARE_IMAGES=1 node src/build.js   skips the pictures for shared links (a quicker build)
+   Node 18+ (22+ for those pictures). No npm packages. */
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..'), PREVIEW = process.argv.includes('--preview'), OUT = path.join(ROOT, PREVIEW ? '_preview' : '_site');
@@ -88,14 +89,25 @@ ${PRE.replace("if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matche
   console.log('Preview built → _preview'); process.exit(0);
 }
 
+/* The picture shown when a link is shared: the day's topic, or the lesson's, in English (src/share-images.js). */
+const PICS = {}, shareDir = path.join(OUT, 'assets/share');
+days.forEach((x) => { PICS['day' + x.date] = { name: x.date, sun: DG.dayOfYear(x.date), kicker: 'Daily Grace', from: site.church, when: DG.longDate(x.date, 'en'), title: DG.titleCase(x.en.title), ref: x.en.scripture }; });
+lessons.forEach((l) => { PICS['lesson' + l.date] = { name: 'lesson-' + l.date, sun: DG.dayOfYear(l.date), kicker: 'Sunday School', from: 'Daily Grace, ' + site.church, when: DG.longDate(l.date, 'en'), title: DG.titleCase(l.en.topic), ref: l.en.scripture }; });
+if (!process.env.NO_SHARE_IMAGES) require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'share-images.js')], { input: JSON.stringify({ outDir: shareDir, jobs: Object.values(PICS) }), stdio: ['pipe', 'inherit', 'inherit'], timeout: 900000 });
+function picture(key) {
+  const j = PICS[key], f = j && path.join(shareDir, j.name + '.jpg');
+  if (!f || !fs.existsSync(f)) return { url: BASE + '/assets/img/share.jpg', alt: 'Daily Grace, the daily devotional of ' + site.church };
+  return { url: BASE + '/assets/share/' + j.name + '.jpg?v=' + crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 6), alt: j.kicker + ', ' + j.when + ': ' + j.title };   // a new address when the topic changes, so WhatsApp fetches it again
+}
+
 function page(p) {
-  const url = BASE + p.path, title = p.title ? p.title + ' · Daily Grace' : 'Daily Grace · Grace Bible Mission daily devotional', desc = p.description || site.description;
+  const url = BASE + p.path, title = p.title ? p.title + ' · Daily Grace' : 'Daily Grace · Grace Bible Mission daily devotional', desc = p.description || site.description, pic = picture(p.pic);
   write(p.file || p.path.slice(1) + 'index.html', `<!DOCTYPE html>
 <html lang="en" data-lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(url)}">${p.noindex ? '<meta name="robots" content="noindex">' : ''}
-<meta name="theme-color" content="#0d1b2a"><meta property="og:type" content="${p.article ? 'article' : 'website'}"><meta property="og:site_name" content="Daily Grace"><meta property="og:title" content="${esc(p.title || 'Daily Grace')}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${BASE}/assets/img/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0d1b2a"><meta property="og:type" content="${p.article ? 'article' : 'website'}"><meta property="og:site_name" content="Daily Grace"><meta property="og:title" content="${esc(p.title || 'Daily Grace')}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(pic.url)}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(pic.alt)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/fonts/fonts.css"><link rel="stylesheet" href="/assets/css/site.css?v=${V}">${PRE}
 ${p.ld ? `<script type="application/ld+json">${JSON.stringify(p.ld).replace(/</g, '\\u003c')}</script>` : ''}</head>
@@ -108,11 +120,11 @@ const cut = (s, n) => s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') +
 page({ path: '/', page: 'home', tab: 'home', main: '<div class="wrap loading">Opening today’s reading…<noscript> <a href="/calendar/">Pick a day from the calendar</a>.</noscript></div>', ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Daily Grace', url: BASE + '/', inLanguage: ['en', 'yo'], publisher: { '@type': 'Organization', name: site.church, url: site.churchUrl } } });
 page({ path: '/offline/', page: 'offline', noindex: true, main: '<div class="wrap loading">Opening the saved copy…</div>' });
 days.forEach((x) => page({
-  path: DG.path.day(x.date), tab: 'home', article: true, title: DG.titleCase(x.en.title) + ', ' + DG.longDate(x.date, 'en'), description: cut(x.en.scripture + '. ' + x.en.key_verse + ' ' + DG.plain(x.en.body), 190),
+  path: DG.path.day(x.date), pic: 'day' + x.date, tab: 'home', article: true, title: DG.titleCase(x.en.title) + ', ' + DG.longDate(x.date, 'en'), description: cut(x.en.scripture + '. ' + x.en.key_verse + ' ' + DG.plain(x.en.body), 190),
   main: DG.views.day(x, { prev: ix(DG.add(x.date, -1)), next: ix(DG.add(x.date, 1)), lesson: index.lessons.find((l) => l.date === DG.sundayOf(x.date)) }),
   ld: { '@context': 'https://schema.org', '@type': 'Article', headline: DG.titleCase(x.en.title), alternativeHeadline: DG.titleCase(x.yo.title), datePublished: x.date, inLanguage: ['en', 'yo'], url: BASE + DG.path.day(x.date), author: { '@type': 'Organization', name: site.church }, publisher: { '@type': 'Organization', name: site.church, url: site.churchUrl } }
 }));
-lessons.forEach((l, i) => page({ path: DG.path.lesson(l.date), tab: 'lessons', article: true, title: DG.titleCase(l.en.topic) + ', Sunday School ' + DG.longDate(l.date, 'en', true).replace('Sunday ', ''), description: cut('Sunday School lesson from ' + l.en.scripture + '. ' + l.en.introduction, 190), main: DG.views.lesson(l, { prev: index.lessons[i - 1], next: index.lessons[i + 1] }) }));
+lessons.forEach((l, i) => page({ path: DG.path.lesson(l.date), pic: 'lesson' + l.date, tab: 'lessons', article: true, title: DG.titleCase(l.en.topic) + ', Sunday School ' + DG.longDate(l.date, 'en', true).replace('Sunday ', ''), description: cut('Sunday School lesson from ' + l.en.scripture + '. ' + l.en.introduction, 190), main: DG.views.lesson(l, { prev: index.lessons[i - 1], next: index.lessons[i + 1] }) }));
 page({ path: '/calendar/', tab: 'calendar', title: 'Calendar', main: '<div class="calendar-page">' + DG.views.calendar(index, 1).replace(/(data-month-panel="\d+") hidden/g, '$1') + '</div>' });
 page({ path: '/sunday-school/', tab: 'lessons', title: 'Sunday School lessons', main: DG.views.lessons(index) });
 page({ path: '/bible-in-one-year/', tab: 'plan', title: 'Bible in One Year', main: DG.views.plan(index) });
