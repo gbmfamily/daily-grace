@@ -1,0 +1,48 @@
+{
+  "name": "Daily Grace",
+  "shortName": "Daily Grace",
+  "church": "Grace Bible Mission",
+  "siteUrl": "https://dailygrace.gbmfamily.org",
+  "churchUrl": "https://gbmfamily.org",
+  "description": "The Grace Bible Mission daily devotional, in English and Yorùbá: a reading, a key verse and a prayer for every day of the year, with the weekly Sunday School lesson and a Bible in One Year plan. Free to read.",
+  "churchNav": [
+    {
+      "label": "Home",
+      "url": "https://gbmfamily.org/"
+    },
+    {
+      "label": "About",
+      "url": "https://gbmfamily.org/about/"
+    },
+    {
+      "label": "Assemblies",
+      "url": "https://gbmfamily.org/assemblies/"
+    },
+    {
+      "label": "Fellowships",
+      "url": "https://gbmfamily.org/fellowships/"
+    },
+    {
+      "label": "Programmes",
+      "url": "https://gbmfamily.org/programmes/"
+    }
+  ],
+  "visitUs": {
+    "label": "Visit Us",
+    "url": "https://gbmfamily.org/about/#contact"
+  },
+  "motto": "Preach · Teach · Disciple",
+  "verse": "Colossians 1:28 · II Timothy 2:2",
+  "address": "No. 1, Grace Bible Mission Street, Oke-Oniti, Osogbo, Osun State, Nigeria",
+  "email": "info@gbmfamily.org",
+  "founded": "1987",
+  "social": {
+    "facebook": "https://facebook.com/GBMFamily",
+    "instagram": "https://instagram.com/gbmfamily",
+    "youtube": "https://youtube.com/@GBMMedia"
+  },
+  "copyright": "Daily Grace © Grace Bible Mission. All rights reserved.",
+  "copyrightEmail": "info@gbmfamily.org",
+  "nameYo": "Oore Ọ̀fẹ́ Ojoojúmọ́",
+  "hymnsUrl": "https://hymns.gbmfamily.org"
+}

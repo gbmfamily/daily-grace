@@ -1,0 +1,1023 @@
+{
+ "year": 2027,
+ "flags": [
+  {
+   "date": "2027-01-01",
+   "lang": "both",
+   "kind": "body-reference-differs",
+   "note": "Scripture references in the text differ: English has 1:6, Yorùbá has 11:6.",
+   "page": 3
+  },
+  {
+   "date": "2027-01-23",
+   "lang": "yo",
+   "kind": "date-misprint",
+   "note": "Printed as \"Ọjọ́ Àbámẹ́ta, Oṣù Kínní, 2027\" (date looks wrong); placed by order in the book.",
+   "page": 26,
+   "fixed": true
+  },
+  {
+   "date": "2027-01-24",
+   "lang": "both",
+   "kind": "lesson-reading",
+   "note": "Scripture differs: English \"Psalm 145:1, 10–21\", Yorùbá \"Sáàmù 145:1, 10–20\"",
+   "page": 18
+  },
+  {
+   "date": "2027-02-03",
+   "lang": "en",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Leviticus 14–15\"; the order of the plan and the other edition shows it should be \"Leviticus 14-16\"",
+   "page": 31,
+   "fixed": true
+  },
+  {
+   "date": "2027-02-06",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 17 in the KJV (55% of the words). Another translation may have been used.",
+   "page": 32
+  },
+  {
+   "date": "2027-02-07",
+   "lang": "en",
+   "kind": "spacing",
+   "note": "Words run together: \"Worddiligently\" now reads \"Word diligently\"",
+   "page": 32,
+   "fixed": true
+  },
+  {
+   "date": "2027-02-10",
+   "lang": "yo",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Numeri 7–8\"; the order of the plan and the other edition shows it should be \"Numeri 7-9\"",
+   "page": 48,
+   "fixed": true
+  },
+  {
+   "date": "2027-02-14",
+   "lang": "en",
+   "kind": "lesson-heading",
+   "note": "TOPIC label misprinted: \"ITOPIC: LIVING LASTLY.\"",
+   "page": 35,
+   "fixed": true
+  },
+  {
+   "date": "2027-02-14",
+   "lang": "en",
+   "kind": "lesson-spacing",
+   "note": "Words run together: \"freeof\" now reads \"free of\"",
+   "page": 35,
+   "fixed": true
+  },
+  {
+   "date": "2027-02-21",
+   "lang": "en",
+   "kind": "lesson-date",
+   "note": "Heading printed as \"FEBRUARY 21, 2026 – SUNDAY SCHOOL LESSON\"; placed on 2027-02-21.",
+   "page": 41,
+   "fixed": true
+  },
+  {
+   "date": "2027-02-25",
+   "lang": "yo",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Lẹfítíkù 19:11–\" with the last verse missing; the site shows \"Lẹfítíkù 19:11–18\", as in the English edition.",
+   "page": 64,
+   "fixed": true
+  },
+  {
+   "date": "2027-02-26",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Revelation 20:–1–6\"; the site shows \"Revelation 20:1–6\", as in the Yorùbá edition.",
+   "page": 50,
+   "fixed": true
+  },
+  {
+   "date": "2027-02-28",
+   "lang": "en",
+   "kind": "lesson-date",
+   "note": "Heading printed as \"FEBRUARY 28, 2026 – SUNDAY SCHOOL LESSON\"; placed on 2027-02-28.",
+   "page": 47,
+   "fixed": true
+  },
+  {
+   "date": "2027-02-28",
+   "lang": "en",
+   "kind": "lesson-date",
+   "note": "Heading printed as \"MARCH 2, 2027- SUNDAY SCHOOL LESSON – HOG: 453.\"; placed on 2027-02-28.",
+   "page": 51,
+   "fixed": true
+  },
+  {
+   "date": "2027-03-01",
+   "lang": "yo",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Deuteronomi 20–31\"; the order of the plan and the other edition shows it should be \"Deuteronomi 29-31\"",
+   "page": 70,
+   "fixed": true
+  },
+  {
+   "date": "2027-03-02",
+   "lang": "both",
+   "kind": "verse-differs",
+   "note": "Key verse number differs: English \"V. 8\", Yorùbá \"none printed\"",
+   "page": 54
+  },
+  {
+   "date": "2027-03-04",
+   "lang": "both",
+   "kind": "verse-differs",
+   "note": "Key verse number differs: English \"V.16\", Yorùbá \"Ẹsẹ 15\"",
+   "page": 54
+  },
+  {
+   "date": "2027-03-04",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V.16 in the KJV (40% of the words). The words match Ezekiel 44:15.",
+   "page": 54
+  },
+  {
+   "date": "2027-03-05",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"John 2:12–22. Xxxx - yes\"; the site shows \"John 2:12–22\", as in the Yorùbá edition.",
+   "page": 55,
+   "fixed": true
+  },
+  {
+   "date": "2027-03-06",
+   "lang": "en",
+   "kind": "spacing",
+   "note": "Words run together: \"ChristSuch\" now reads \"Christ. Such\"",
+   "page": 56,
+   "fixed": true
+  },
+  {
+   "date": "2027-03-07",
+   "lang": "yo",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Ẹ́kísódù 25:1–9; 26:1, 31–\" with the last verse missing; the site shows \"Ẹ́kísódù 25:1–9; 26:1, 31–37\", as in the English edition.",
+   "page": 74,
+   "fixed": true
+  },
+  {
+   "date": "2027-03-09",
+   "lang": "both",
+   "kind": "body-reference-differs",
+   "note": "Scripture references in the text differ: English has 8:2, Yorùbá has 8:1.",
+   "page": 59
+  },
+  {
+   "date": "2027-03-09",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Leviticus 8:1–13 xxxx - yes\"; the site shows \"Leviticus 8:1–13\", as in the Yorùbá edition.",
+   "page": 59,
+   "fixed": true
+  },
+  {
+   "date": "2027-03-11",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Psalm 133 xxxx - yes\"; the site shows \"Psalm 133\", as in the Yorùbá edition.",
+   "page": 60,
+   "fixed": true
+  },
+  {
+   "date": "2027-03-12",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Hebrews 7:1–14 xxxx - yes\"; the site shows \"Hebrews 7:1–14\", as in the Yorùbá edition.",
+   "page": 61,
+   "fixed": true
+  },
+  {
+   "date": "2027-03-14",
+   "lang": "en",
+   "kind": "lesson-outline",
+   "note": "Point numbered \"1.\" instead of I.",
+   "page": 63,
+   "fixed": true
+  },
+  {
+   "date": "2027-03-17",
+   "lang": "both",
+   "kind": "verse-differs",
+   "note": "Key verse number differs: English \"V. 21\", Yorùbá \"none printed\"",
+   "page": 66
+  },
+  {
+   "date": "2027-03-18",
+   "lang": "en",
+   "kind": "spacing",
+   "note": "Words run together: \"joyfulworship\" now reads \"joyful worship\"",
+   "page": 66,
+   "fixed": true
+  },
+  {
+   "date": "2027-03-25",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 11; TPT in the KJV (54% of the words). Another translation may have been used.",
+   "page": 72
+  },
+  {
+   "date": "2027-03-28",
+   "lang": "en",
+   "kind": "lesson-heading",
+   "note": "TOPIC label misprinted: \"CHRIST’S ONCE-FOR-ALL SACRIFICE\"",
+   "page": 70,
+   "fixed": true
+  },
+  {
+   "date": "2027-04-01",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 22 in the KJV (54% of the words). Another translation may have been used.",
+   "page": 78
+  },
+  {
+   "date": "2027-04-02",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"2 Corinthians 5–12–21\"; the site shows \"2 Corinthians 5:12–21\", as in the Yorùbá edition.",
+   "page": 78,
+   "fixed": true
+  },
+  {
+   "date": "2027-04-04",
+   "lang": "en",
+   "kind": "lesson-text",
+   "note": "The introduction is out of order in the printed lesson and its heading is missing. Compare with the book and put it right."
+  },
+  {
+   "date": "2027-04-06",
+   "lang": "both",
+   "kind": "verse-differs",
+   "note": "Key verse number differs: English \"V. 24\", Yorùbá \"none printed\"",
+   "page": 83
+  },
+  {
+   "date": "2027-04-09",
+   "lang": "yo",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Awọn Ọba 10–12\"; the order of the plan and the other edition shows it should be \"1 Awọn Ọba 10-12\"",
+   "page": 109,
+   "fixed": true
+  },
+  {
+   "date": "2027-04-11",
+   "lang": "en",
+   "kind": "lesson-date",
+   "note": "Heading printed as \"APRIL 11, 2026, SUNDAY SCHOOL LESSON\"; placed on 2027-04-11.",
+   "page": 82,
+   "fixed": true
+  },
+  {
+   "date": "2027-04-11",
+   "lang": "en",
+   "kind": "lesson-date",
+   "note": "Heading printed as \"APRIL 11, 2026, SUNDAY SCHOOL LESSON – HOG: 377.\"; placed on 2027-04-11.",
+   "page": 86,
+   "fixed": true
+  },
+  {
+   "date": "2027-04-11",
+   "lang": "en",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"2 Kings 16–18\"; the order of the plan and the other edition shows it should be \"1 Kings 16-18\"",
+   "page": 85,
+   "fixed": true
+  },
+  {
+   "date": "2027-04-12",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Psalm 71:12:24\"; the site shows \"Psalm 71:12–24\", as in the Yorùbá edition.",
+   "page": 88,
+   "fixed": true
+  },
+  {
+   "date": "2027-04-15",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Matthew 26 17–30\"; the site shows \"Matthew 26:17–30\", as in the Yorùbá edition.",
+   "page": 89,
+   "fixed": true
+  },
+  {
+   "date": "2027-04-18",
+   "lang": "en",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"1 Kings 16–18\"; the order of the plan and the other edition shows it should be \"2 Kings 16-18\"",
+   "page": 91,
+   "fixed": true
+  },
+  {
+   "date": "2027-04-21",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"118:15-29\" with no book name; the Yorùbá edition has Psalm 118:15–29.",
+   "page": 94,
+   "fixed": true
+  },
+  {
+   "date": "2027-04-25",
+   "lang": "both",
+   "kind": "lesson-reading",
+   "note": "Devotional reading differs: English \"Psalm 118:15–29\", Yorùbá \"Saamu 11:15–29\"",
+   "page": 93
+  },
+  {
+   "date": "2027-05-07",
+   "lang": "both",
+   "kind": "verse-differs",
+   "note": "Key verse number differs: English \"V. 48\", Yorùbá \"none printed\"",
+   "page": 107
+  },
+  {
+   "date": "2027-05-09",
+   "lang": "both",
+   "kind": "lesson-hymn",
+   "note": "Hymn number differs: English 563, Yorùbá 568.",
+   "page": 104
+  },
+  {
+   "date": "2027-05-09",
+   "lang": "en",
+   "kind": "lesson-spacing",
+   "note": "Words run together: \"THETEMPLE\" now reads \"THE TEMPLE\"",
+   "page": 104,
+   "fixed": true
+  },
+  {
+   "date": "2027-05-09",
+   "lang": "yo",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"2 Kronika 26–27\"; the order of the plan and the other edition shows it should be \"2 Kronika 25-27\"",
+   "page": 136,
+   "fixed": true
+  },
+  {
+   "date": "2027-05-09",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 3 in the KJV (57% of the words). Another translation may have been used.",
+   "page": 108
+  },
+  {
+   "date": "2027-05-19",
+   "lang": "en",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"(nothing)\"; the order of the plan and the other edition shows it should be \"Nehemiah 10-13\"",
+   "page": 117,
+   "fixed": true
+  },
+  {
+   "date": "2027-05-30",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 4 in the KJV (19% of the words). Another translation may have been used.",
+   "page": 124
+  },
+  {
+   "date": "2027-05-31",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Genesis 6:11:22\"; the site shows \"Genesis 6:11–22\", as in the Yorùbá edition.",
+   "page": 127,
+   "fixed": true
+  },
+  {
+   "date": "2027-06-05",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Psalm 77:1–2:7–20\"; the site shows \"Psalm 77:1–2, 7–20\", as in the Yorùbá edition.",
+   "page": 130,
+   "fixed": true
+  },
+  {
+   "date": "2027-06-06",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 13 in the KJV (58% of the words). Another translation may have been used.",
+   "page": 130
+  },
+  {
+   "date": "2027-06-07",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Genesis 17:15:22\"; the site shows \"Genesis 17:15–22\", as in the Yorùbá edition.",
+   "page": 133,
+   "fixed": true
+  },
+  {
+   "date": "2027-06-08",
+   "lang": "en",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Psalm 8–12\"; the order of the plan and the other edition shows it should be \"Psalm 9-12\"",
+   "page": 133,
+   "fixed": true
+  },
+  {
+   "date": "2027-06-08",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Roman’s 4:1–15\"; the site shows \"Romans 4:1–15\", as in the Yorùbá edition.",
+   "page": 133,
+   "fixed": true
+  },
+  {
+   "date": "2027-06-10",
+   "lang": "en",
+   "kind": "spacing",
+   "note": "Words run together: \"BLESSINGTO\" now reads \"BLESSING TO\"",
+   "page": 134,
+   "fixed": true
+  },
+  {
+   "date": "2027-06-13",
+   "lang": "en",
+   "kind": "date-misprint",
+   "note": "Printed as \"Sunday, June 13, 2023\" (year looks wrong); placed by order in the book.",
+   "page": 136,
+   "fixed": true
+  },
+  {
+   "date": "2027-06-13",
+   "lang": "yo",
+   "kind": "date-misprint",
+   "note": "Printed as \"Ọjọ́ Àìkú, Oṣù Kẹfà 13, 2023\" (year looks wrong); placed by order in the book.",
+   "page": 170,
+   "fixed": true
+  },
+  {
+   "date": "2027-06-14",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Leviticus 19:30:37\"; the site shows \"Leviticus 19:30–37\", as in the Yorùbá edition.",
+   "page": 139,
+   "fixed": true
+  },
+  {
+   "date": "2027-06-16",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 6 in the KJV (60% of the words). Another translation may have been used.",
+   "page": 140
+  },
+  {
+   "date": "2027-06-18",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 12 in the KJV (34% of the words). The words match Genesis 26:2.",
+   "page": 141
+  },
+  {
+   "date": "2027-06-20",
+   "lang": "both",
+   "kind": "lesson-reading",
+   "note": "Devotional reading differs: English \"Genesis 26:12–23\", Yorùbá \"Róòmù 4:1–15\"",
+   "page": 139
+  },
+  {
+   "date": "2027-06-20",
+   "lang": "both",
+   "kind": "lesson-reading",
+   "note": "Background differs: English \"Genesis 26:12–23\", Yorùbá \"Gẹ́nẹ́sísì 22:1–19\"",
+   "page": 139
+  },
+  {
+   "date": "2027-06-20",
+   "lang": "both",
+   "kind": "lesson-reading",
+   "note": "Scripture differs: English \"Genesis 26:24–33\", Yorùbá \"Gẹ́nẹ́sísì 22:1–14\"",
+   "page": 139
+  },
+  {
+   "date": "2027-06-20",
+   "lang": "yo",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Gẹ́nẹ́sísì 26:24–\" with the last verse missing; the site shows \"Gẹ́nẹ́sísì 26:24–33\", as in the English edition.",
+   "page": 177,
+   "fixed": true
+  },
+  {
+   "date": "2027-06-21",
+   "lang": "en",
+   "kind": "spacing",
+   "note": "Words run together: \"inspirit\" now reads \"in spirit\"",
+   "page": 145,
+   "fixed": true
+  },
+  {
+   "date": "2027-06-26",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Psalm 16:\"; the site shows \"Psalm 16\", as in the Yorùbá edition.",
+   "page": 147,
+   "fixed": true
+  },
+  {
+   "date": "2027-07-01",
+   "lang": "en",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Psalm 95–100\"; the order of the plan and the other edition shows it should be \"Psalm 96-100\"",
+   "page": 153,
+   "fixed": true
+  },
+  {
+   "date": "2027-07-04",
+   "lang": "en",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Psalm 108–11\"; the order of the plan and the other edition shows it should be \"Psalm 108-111\"",
+   "page": 155,
+   "fixed": true
+  },
+  {
+   "date": "2027-07-05",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 12 in the KJV (56% of the words). Another translation may have been used.",
+   "page": 158
+  },
+  {
+   "date": "2027-07-06",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 1 in the KJV (53% of the words). Another translation may have been used.",
+   "page": 159
+  },
+  {
+   "date": "2027-07-07",
+   "lang": "yo",
+   "kind": "date-misprint",
+   "note": "Printed as \"Ọjọ́ Àbọ̀, Oṣù Keje 7, 2027\" (weekday looks wrong); placed by order in the book.",
+   "page": 198,
+   "fixed": true
+  },
+  {
+   "date": "2027-07-08",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 4 in the KJV (33% of the words). Another translation may have been used.",
+   "page": 160
+  },
+  {
+   "date": "2027-07-11",
+   "lang": "both",
+   "kind": "lesson-hymn",
+   "note": "Hymn number differs: English 47, Yorùbá 377.",
+   "page": 158
+  },
+  {
+   "date": "2027-07-12",
+   "lang": "yo",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Orin Dafidi 142–148\"; the order of the plan and the other edition shows it should be \"Orin Dafidi 142-146\"",
+   "page": 203,
+   "fixed": true
+  },
+  {
+   "date": "2027-07-14",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V.1 in the KJV (56% of the words). Another translation may have been used.",
+   "page": 165
+  },
+  {
+   "date": "2027-07-18",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 17 in the KJV (42% of the words). Another translation may have been used.",
+   "page": 167
+  },
+  {
+   "date": "2027-07-24",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 37 in the KJV (52% of the words). Another translation may have been used.",
+   "page": 172
+  },
+  {
+   "date": "2027-07-25",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 4 in the KJV (55% of the words). Another translation may have been used.",
+   "page": 173
+  },
+  {
+   "date": "2027-07-26",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 9 in the KJV (54% of the words). Another translation may have been used.",
+   "page": 176
+  },
+  {
+   "date": "2027-07-29",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 4 in the KJV (44% of the words). Another translation may have been used.",
+   "page": 177
+  },
+  {
+   "date": "2027-08-08",
+   "lang": "both",
+   "kind": "lesson-reading",
+   "note": "Devotional reading differs: English \"Psalm 139:13–24\", Yorùbá \"\"",
+   "page": 182
+  },
+  {
+   "date": "2027-08-08",
+   "lang": "both",
+   "kind": "lesson-reading",
+   "note": "Background differs: English \"Romans 12:1–21\", Yorùbá \"Sáàmù 139:13–24\"",
+   "page": 182
+  },
+  {
+   "date": "2027-08-08",
+   "lang": "both",
+   "kind": "lesson-reading",
+   "note": "Scripture differs: English \"1 Corinthians 6:12–16; 1 Corinthians 6:17–20\", Yorùbá \"Róòmù 12:1–21\"",
+   "page": 182
+  },
+  {
+   "date": "2027-08-26",
+   "lang": "yo",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Jeremiah 27–28\"; the order of the plan and the other edition shows it should be \"Jeremiah 27-29\"",
+   "page": 247,
+   "fixed": true
+  },
+  {
+   "date": "2027-08-29",
+   "lang": "en",
+   "kind": "lesson-outline",
+   "note": "Point numbers printed as I, I, III; renumbered in order.",
+   "page": 197,
+   "fixed": true
+  },
+  {
+   "date": "2027-08-31",
+   "lang": "yo",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Aísáyà 7:1–\" with the last verse missing; the site shows \"Aísáyà 7:1–7\", as in the English edition.",
+   "page": 254,
+   "fixed": true
+  },
+  {
+   "date": "2027-09-02",
+   "lang": "en",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Lamentation 1–5\"; the order of the plan and the other edition shows it should be \"Lamentations 1-5\"",
+   "page": 205,
+   "fixed": true
+  },
+  {
+   "date": "2027-09-02",
+   "lang": "yo",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Ẹkun Jeremiah 1–3\"; the order of the plan and the other edition shows it should be \"Ẹkun Jeremiah 1-5\"",
+   "page": 255,
+   "fixed": true
+  },
+  {
+   "date": "2027-09-03",
+   "lang": "yo",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Ẹkun Jeremiah 1–5\"; the order of the plan and the other edition shows it should be \"Esekiẹli 1-4\"",
+   "page": 256,
+   "fixed": true
+  },
+  {
+   "date": "2027-09-03",
+   "lang": "en",
+   "kind": "quote-mark",
+   "note": "Key verse has no opening quotation mark.",
+   "page": 206,
+   "fixed": true
+  },
+  {
+   "date": "2027-09-04",
+   "lang": "yo",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Esekiẹli 1–4\"; the order of the plan and the other edition shows it should be \"Esekiẹli 5-8\"",
+   "page": 256,
+   "fixed": true
+  },
+  {
+   "date": "2027-09-05",
+   "lang": "en",
+   "kind": "lesson-outline",
+   "note": "Point numbered \"1.\" instead of I.",
+   "page": 207,
+   "fixed": true
+  },
+  {
+   "date": "2027-09-05",
+   "lang": "yo",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Esekiẹli 5–8\"; the order of the plan and the other edition shows it should be \"Esekiẹli 9-12\"",
+   "page": 257,
+   "fixed": true
+  },
+  {
+   "date": "2027-09-05",
+   "lang": "yo",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Aísáyà 6:1–8; 38:1–\" with the last verse missing; the site shows \"Aísáyà 6:1–8; 38:1–5\", as in the English edition.",
+   "page": 257,
+   "fixed": true
+  },
+  {
+   "date": "2027-09-06",
+   "lang": "yo",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Esekiẹli 9–12\"; the order of the plan and the other edition shows it should be \"Esekiẹli 13-16\"",
+   "page": 260,
+   "fixed": true
+  },
+  {
+   "date": "2027-09-06",
+   "lang": "en",
+   "kind": "spacing",
+   "note": "Words run together: \"throughoutall\" now reads \"throughout all\"",
+   "page": 209,
+   "fixed": true
+  },
+  {
+   "date": "2027-09-15",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 3 in the KJV (56% of the words). Another translation may have been used.",
+   "page": 216
+  },
+  {
+   "date": "2027-09-16",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Deuteronomy 30:11–21\"; the site shows \"Deuteronomy 30:11–20\" (Deuteronomy 30 ends at verse 20).",
+   "page": 216,
+   "fixed": true
+  },
+  {
+   "date": "2027-09-17",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Hebrews 1:13–24\"; the site shows \"Hebrews 1:13–14\", as in the Yorùbá edition.",
+   "page": 217,
+   "fixed": true
+  },
+  {
+   "date": "2027-09-19",
+   "lang": "en",
+   "kind": "lesson-hymn",
+   "note": "More than one hymn number printed: \"SEPTEMBER 19, 2027 – SUNDAY SCHOOL LESSON – HOG:: 130. 190\"",
+   "page": 218
+  },
+  {
+   "date": "2027-09-19",
+   "lang": "yo",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"2 Kíróníkà 34:15–22, 26–\" with the last verse missing; the site shows \"2 Kíróníkà 34:15–22, 26–27\", as in the English edition.",
+   "page": 272,
+   "fixed": true
+  },
+  {
+   "date": "2027-09-20",
+   "lang": "en",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Hosea 5–10\"; the order of the plan and the other edition shows it should be \"Hosea 6-10\"",
+   "page": 220,
+   "fixed": true
+  },
+  {
+   "date": "2027-09-24",
+   "lang": "en",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Psalm 84:\"; the site shows \"Psalm 84\", as in the Yorùbá edition.",
+   "page": 222,
+   "fixed": true
+  },
+  {
+   "date": "2027-10-02",
+   "lang": "en",
+   "kind": "date-misprint",
+   "note": "Printed as \"Saturday, October 2, 2026\" (year looks wrong); placed by order in the book.",
+   "page": 228,
+   "fixed": true
+  },
+  {
+   "date": "2027-10-02",
+   "lang": "yo",
+   "kind": "date-misprint",
+   "note": "Printed as \"Ọjọ́ Àbámẹ́ta, Oṣù Kẹwàá 2, 2026\" (year looks wrong); placed by order in the book.",
+   "page": 286,
+   "fixed": true
+  },
+  {
+   "date": "2027-10-04",
+   "lang": "yo",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Sekaraya 5–8\"; the order of the plan and the other edition shows it should be \"Sekaraya 9-11\"",
+   "page": 290,
+   "fixed": true
+  },
+  {
+   "date": "2027-10-05",
+   "lang": "yo",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Sekaraya 9–11\"; the order of the plan and the other edition shows it should be \"Sekaraya 12-14\"",
+   "page": 291,
+   "fixed": true
+  },
+  {
+   "date": "2027-10-05",
+   "lang": "yo",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Máàkù 13:14–\" with the last verse missing; the site shows \"Máàkù 13:14–27\", as in the English edition.",
+   "page": 291,
+   "fixed": true
+  },
+  {
+   "date": "2027-10-11",
+   "lang": "en",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"14–16\"; the order of the plan and the other edition shows it should be \"Matthew 14-16\"",
+   "page": 238,
+   "fixed": true
+  },
+  {
+   "date": "2027-10-14",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 8 in the KJV (35% of the words). Another translation may have been used.",
+   "page": 240
+  },
+  {
+   "date": "2027-10-24",
+   "lang": "en",
+   "kind": "lesson-date",
+   "note": "Heading printed as \"OCTOBER 24, 2026 - SUNDAY SCHOOL LESSON\"; placed on 2027-10-24.",
+   "page": 243,
+   "fixed": true
+  },
+  {
+   "date": "2027-10-24",
+   "lang": "en",
+   "kind": "lesson-date",
+   "note": "Heading printed as \"OCTOBER 24, 2026: SUNDAY SCHOOL LESSON - HOG: 583.\"; placed on 2027-10-24.",
+   "page": 247,
+   "fixed": true
+  },
+  {
+   "date": "2027-10-25",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match Vs. 17–18 in the KJV (37% of the words). Another translation may have been used.",
+   "page": 249
+  },
+  {
+   "date": "2027-10-26",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V, 28 in the KJV (56% of the words). Another translation may have been used.",
+   "page": 249
+  },
+  {
+   "date": "2027-10-27",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 7 in the KJV (40% of the words). Another translation may have been used.",
+   "page": 250
+  },
+  {
+   "date": "2027-10-29",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 17 in the KJV (20% of the words). Another translation may have been used.",
+   "page": 251
+  },
+  {
+   "date": "2027-10-30",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V.2 in the KJV (43% of the words). Another translation may have been used.",
+   "page": 251
+  },
+  {
+   "date": "2027-10-31",
+   "lang": "en",
+   "kind": "lesson-date",
+   "note": "Heading printed as \"OCTOBER 31, 2026 - SUNDAY SCHOOL LESSON\"; placed on 2027-10-31.",
+   "page": 248,
+   "fixed": true
+  },
+  {
+   "date": "2027-11-10",
+   "lang": "en",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Acts 10–12\"; the order of the plan and the other edition shows it should be \"Acts 9-12\"",
+   "page": 261,
+   "fixed": true
+  },
+  {
+   "date": "2027-11-10",
+   "lang": "yo",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"Sáàmù 34:6–\" with the last verse missing; the site shows \"Sáàmù 34:6–19\", as in the English edition.",
+   "page": 326,
+   "fixed": true
+  },
+  {
+   "date": "2027-11-12",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 11 in the KJV (50% of the words). Another translation may have been used.",
+   "page": 262
+  },
+  {
+   "date": "2027-11-15",
+   "lang": "yo",
+   "kind": "scripture-misprint",
+   "note": "Reading printed as \"1 Pétérù 4:1–\" with the last verse missing; the site shows \"1 Pétérù 4:1–11\", as in the English edition.",
+   "page": 331,
+   "fixed": true
+  },
+  {
+   "date": "2027-11-15",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 8 in the KJV (43% of the words). Another translation may have been used.",
+   "page": 267
+  },
+  {
+   "date": "2027-11-17",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match Vs. 2–4 in the KJV (50% of the words). Another translation may have been used.",
+   "page": 268
+  },
+  {
+   "date": "2027-11-18",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 1 in the KJV (60% of the words). Another translation may have been used.",
+   "page": 268
+  },
+  {
+   "date": "2027-11-19",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 1 in the KJV (30% of the words). Another translation may have been used.",
+   "page": 269
+  },
+  {
+   "date": "2027-11-21",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 7 in the KJV (28% of the words). Another translation may have been used.",
+   "page": 270
+  },
+  {
+   "date": "2027-11-28",
+   "lang": "en",
+   "kind": "verse-mismatch",
+   "note": "Key verse does not match V. 12 in the KJV (20% of the words). Another translation may have been used.",
+   "page": 275
+  },
+  {
+   "date": "2027-12-12",
+   "lang": "en",
+   "kind": "lesson-text",
+   "note": "This lesson has no closing prayer in the English book."
+  },
+  {
+   "date": "2027-12-14",
+   "lang": "yo",
+   "kind": "plan-misprint",
+   "note": "Bible in One Year printed as \"Filemọni\"; the order of the plan and the other edition shows it should be \"Titu, Filemọni\"",
+   "page": 362,
+   "fixed": true
+  },
+  {
+   "date": "2027-12-28",
+   "lang": "en",
+   "kind": "quote-mark",
+   "note": "Key verse has no opening quotation mark.",
+   "page": 303,
+   "fixed": true
+  },
+  {
+   "date": "2028-01-02",
+   "lang": "en",
+   "kind": "lesson-spacing",
+   "note": "Words run together: \"inperson\" now reads \"in-person\"",
+   "page": 302,
+   "fixed": true
+  }
+ ]
+}
