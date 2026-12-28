@@ -50,6 +50,21 @@ fs.rmSync(OUT, { recursive: true, force: true });
 const A = ['src/assets/css/site.css', 'src/assets/js/site.js', 'src/core/render.js', 'src/core/shell.js', 'src/build.js'].concat(YEARS.flatMap((y) => ['days', 'lessons', 'book'].map((f) => `data/${y}/${f}.json`).filter(has)));
 const V = crypto.createHash('md5').update(A.map((f) => fs.readFileSync(path.join(ROOT, f))).join('')).digest('hex').slice(0, 8);
 
+/* Hymns the lessons call for, and only those. The words come from the Hymns of Grace site at every build, so corrections made
+   there arrive here too. data/hymns.json is a reserve copy for when that site cannot be reached. */
+const numbers = [...new Set(lessons.map((l) => +l.hymn).filter(Boolean))].sort((a, b) => a - b), HYMNS = {};
+if (numbers.length) {
+  const good = (o) => o && Array.isArray(o.hymns) && o.hymns.length > 600 && o.hymns.every((h) => h.number && Array.isArray(h.stanzas));
+  let all = null;
+  if (!process.env.NO_HYMNS_SITE) try {
+    all = JSON.parse(require('child_process').execFileSync(process.execPath, ['-e', 'fetch(process.argv[1],{signal:AbortSignal.timeout(25000)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>process.stdout.write(t)).catch(()=>{process.exitCode=1})', site.hymnsUrl + '/api/all.json'], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }));
+  } catch (e) { all = null; }
+  const live = good(all); if (!live) all = read('data/hymns.json');
+  all.hymns.forEach((h) => { if (numbers.includes(h.number)) HYMNS[h.number] = { number: h.number, title: h.title, author: h.author || undefined, stanzas: h.stanzas, url: site.hymnsUrl + '/hymns/' + h.number + '/' }; });
+  lessons.forEach((l) => { if (HYMNS[l.hymn] && !l.hymn_title) l.hymn_title = HYMNS[l.hymn].title; else if (l.hymn && !HYMNS[l.hymn]) notes.push(`${l.date}: hymn ${l.hymn} is not in Hymns of Grace`); });
+  console.log(`Hymns: ${Object.keys(HYMNS).length} for the lessons, from ${live ? 'the Hymns of Grace site' : 'the reserve copy'}`);
+}
+
 const dayIx = (x) => ({ date: x.date, year: x.year, en: x.en.title, yo: x.yo.title, ref_en: x.en.scripture, ref_yo: x.yo.scripture, plan_en: x.en.bible_in_one_year, plan_yo: x.yo.bible_in_one_year, passages: x.passages, plan: x.plan });
 const lesIx = (l) => ({ date: l.date, year: l.year, en: l.en.topic, yo: l.yo.topic, ref_en: l.en.scripture, ref_yo: l.yo.scripture, passages: l.passages.scripture, hymn: l.hymn });
 const index = { name: site.name, name_yo: site.nameYo, years: YEARS, updated: TODAY, site: { siteUrl: BASE, hymnsUrl: site.hymnsUrl, churchUrl: site.churchUrl, email: site.email }, days: days.map(dayIx), lessons: lessons.map(lesIx), books, book };
@@ -58,6 +73,7 @@ write(API + 'index.json', J(index));
 const months = [...new Set(days.map((x) => x.date.slice(0, 7)))];
 months.forEach((m) => write(API + 'months/' + m + '.json', J({ month: m, days: days.filter((x) => x.date.startsWith(m)) })));
 lessons.forEach((l) => write(API + 'lessons/' + l.date + '.json', J(l)));
+Object.values(HYMNS).forEach((h) => write(API + 'hymns/' + h.number + '.json', J(h)));
 fs.cpSync(path.join(ROOT, 'data/bible'), path.join(OUT, API, 'bible'), { recursive: true });
 fs.cpSync(path.join(ROOT, 'src/assets'), path.join(OUT, 'assets'), { recursive: true });
 ['render.js', 'shell.js'].forEach((f) => fs.copyFileSync(path.join(ROOT, 'src/core', f), path.join(OUT, 'assets/js', f)));
@@ -77,14 +93,14 @@ ${PRE.replace("if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matche
 <script src="assets/js/packs.js"></script><script src="assets/js/render.js"></script><script>DG.linkMode='hash';DG.YEAR=${Y};DG.YEARS=${J(YEARS).trim()}</script><script src="assets/js/site.js"></script></body></html>
 `);
   // A preview is published file by file, so its small data files travel in a few packs (see the fetch override above).
-  const packs = { lessons: ['lessons/'], months: ['months/'] }, codes = Object.keys(books.en), where = {};
+  const packs = { lessons: ['lessons/'], months: ['months/'], hymns: ['hymns/'] }, codes = Object.keys(books.en), where = {};
   for (let i = 0; i < codes.length; i += 8) ['kjv', 'oycb'].forEach((v) => { packs[v + i / 8] = codes.slice(i, i + 8).map((c) => 'bible/' + v + '/' + c + '.json'); });
   Object.keys(packs).forEach((n) => {
     const files = packs[n][0].endsWith('/') ? fs.readdirSync(path.join(OUT, 'data', packs[n][0])).map((f) => packs[n][0] + f) : packs[n], o = {};
     files.forEach((f) => { o['data/' + f] = JSON.parse(fs.readFileSync(path.join(OUT, 'data', f), 'utf8')); where['data/' + f] = n; });
     write('data/pack-' + n + '.json', J(o));
   });
-  ['bible', 'lessons', 'months'].forEach((d) => fs.rmSync(path.join(OUT, 'data', d), { recursive: true }));
+  ['bible', 'lessons', 'months', 'hymns'].forEach((d) => fs.rmSync(path.join(OUT, 'data', d), { recursive: true }));
   fs.writeFileSync(path.join(OUT, 'assets/js/packs.js'), '(function(){var W=' + J(where) + ',P={},F=window.fetch;window.fetch=function(u,o){var n=W[u];if(!n)return F.call(window,u,o);P[n]=P[n]||F.call(window,"data/pack-"+n+".json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(e){delete P[n];throw e});return P[n].then(function(d){return{ok:true,json:function(){return Promise.resolve(d[u])}}})}})();');
   console.log('Preview built → _preview'); process.exit(0);
 }
@@ -139,7 +155,7 @@ if (!PREVIEW && has('admin/index.html')) { fs.cpSync(path.join(ROOT, 'admin'), p
 /* API extras */
 days.forEach((x) => write('api/days/' + x.date + '.json', J(Object.assign({ url: BASE + DG.path.day(x.date) }, x))));
 const ls = (d) => fs.readdirSync(path.join(OUT, d)).map((f) => '/' + d + '/' + f);
-write('api/files.json', J({ core: ['/api/index.json', '/offline/', '/', '/search/', '/calendar/', '/sunday-school/', '/bible-in-one-year/', '/about/', '/app/'], years: Object.fromEntries(YEARS.map((y) => [y, [...new Set(days.filter((x) => x.year === y).map((x) => '/api/months/' + x.date.slice(0, 7) + '.json'))].concat(lessons.filter((l) => l.year === y).map((l) => '/api/lessons/' + l.date + '.json'))])), bible: ls('api/bible/kjv').concat(ls('api/bible/oycb')) }));
+write('api/files.json', J({ core: ['/api/index.json', '/offline/', '/', '/search/', '/calendar/', '/sunday-school/', '/bible-in-one-year/', '/about/', '/app/'], years: Object.fromEntries(YEARS.map((y) => [y, [...new Set(days.filter((x) => x.year === y).map((x) => '/api/months/' + x.date.slice(0, 7) + '.json'))].concat([...new Set(lessons.filter((l) => l.year === y).flatMap((l) => ['/api/lessons/' + l.date + '.json'].concat(HYMNS[l.hymn] ? ['/api/hymns/' + l.hymn + '.json'] : [])))])])), bible: ls('api/bible/kjv').concat(ls('api/bible/oycb')) }));
 const shell = ['/', '/offline/', '/api/index.json', '/assets/css/site.css?v=' + V, '/assets/js/render.js?v=' + V, '/assets/js/site.js?v=' + V, '/assets/img/logo-240.jpg', '/site.webmanifest'].concat(ls('assets/fonts'));
 write('sw.js', fs.readFileSync(path.join(ROOT, 'src/sw.js'), 'utf8').replace('__VERSION__', V).replace('__SHELL__', JSON.stringify(shell)));
 write('site.webmanifest', JSON.stringify({ id: '/', name: 'Daily Grace', short_name: 'Daily Grace', lang: 'en', start_url: '/?source=app', scope: '/', display: 'standalone', background_color: '#0d1b2a', theme_color: '#0d1b2a', description: site.description, icons: [['icon-192.png', '192x192', 'any'], ['icon-512.png', '512x512', 'any'], ['icon-maskable-512.png', '512x512', 'maskable']].map((i) => ({ src: '/assets/img/' + i[0], sizes: i[1], type: 'image/png', purpose: i[2] })) }, null, 2));

@@ -330,7 +330,7 @@
       '<h1><span class="en">' + esc(e.topic) + '</span><span class="yo" lang="yo">' + esc(y.topic) + '</span></h1></div></header><div class="wrap">' +
       '<dl class="facts">' + refBtn('scripture', 'Lesson', 'Ẹ̀kọ́') + refBtn('devotional_reading', 'Devotional reading', 'Fún ìsìn') + refBtn('background', 'Background', 'Fún ìpalẹ̀mọ́') + '</dl>' +
       pair('<blockquote><p>' + rich(e.memory_verse) + '</p><cite>Memory verse</cite></blockquote>', '<blockquote><p>' + rich(y.memory_verse) + '</p><cite>Ẹsẹ àkọ́sórí</cite></blockquote>', 'verse') +
-      (hy ? '<a class="hymn" href="' + esc(DG.site.hymnsUrl || 'https://hymns.gbmfamily.org') + '/hymns/' + hy + '/">' + I.music + '<span><small>' + T('Hymn to sing, Hymns of Grace', 'Orin, Hymns of Grace') + '</small><strong>' + hy + (l.hymn_title ? '. <span class="en">' + esc(l.hymn_title.en || l.hymn_title.yo) + '</span><span class="yo" lang="yo">' + esc(l.hymn_title.yo || l.hymn_title.en) + '</span>' : '') + '</strong></span>' + I.arrow + '</a>' : '') +
+      (hy ? '<a class="hymn" href="' + esc(DG.site.hymnsUrl || 'https://hymns.gbmfamily.org') + '/hymns/' + hy + '/" data-hymn="' + hy + '">' + I.music + '<span><small>' + T('Hymn to sing, Hymns of Grace', 'Orin, Hymns of Grace') + '</small><strong>' + hy + (l.hymn_title ? '. <span class="en">' + esc(l.hymn_title.en || l.hymn_title.yo) + '</span><span class="yo" lang="yo">' + esc(l.hymn_title.yo || l.hymn_title.en) + '</span>' : '') + '</strong></span>' + I.arrow + '</a>' : '') +
       '<section class="aims"><h2>' + T('By the end of this lesson', 'Ète ẹ̀kọ́') + '</h2>' + pair('<ol>' + e.aims.map(function (a) { return '<li>' + rich(a) + '</li>'; }).join('') + '</ol>', '<ol>' + y.aims.map(function (a) { return '<li>' + rich(a) + '</li>'; }).join('') + '</ol>') + '</section>' +
       '<h2 class="part">' + T('Introduction', 'Ọ̀rọ̀ ìṣáájú') + '</h2>' + pair(paras(e.introduction), paras(y.introduction), 'body') +
       '<h2 class="part">' + T('Lesson outline', 'Àlàyé lórí ẹ̀kọ́') + '</h2>' + pts +
@@ -338,6 +338,22 @@
       (e.prayer || y.prayer ? '<section class="pray"><h2>' + T('Prayer', 'Àdúrà') + '</h2>' + pair(paras(e.prayer), paras(y.prayer)) + '</section>' : '') +
       '<div class="doing"><button type="button" class="btn line" data-share-lesson="' + l.date + '">' + I.share + T('Share this lesson', 'Pín ẹ̀kọ́ yìí') + '</button></div>' +
       '<nav class="after">' + (opts.prev ? '<a href="' + href('lesson', opts.prev.date) + '" rel="prev">' + I.prev + '<span><small>' + longDate(opts.prev.date, 'en', true) + '</small><span class="en">' + esc(titleCase(opts.prev.en)) + '</span><span class="yo" lang="yo">' + esc(titleCase(opts.prev.yo)) + '</span></span></a>' : '<span></span>') + (opts.next ? '<a href="' + href('lesson', opts.next.date) + '" rel="next"><span><small>' + longDate(opts.next.date, 'en', true) + '</small><span class="en">' + esc(titleCase(opts.next.en)) + '</span><span class="yo" lang="yo">' + esc(titleCase(opts.next.yo)) + '</span></span>' + I.next + '</a>' : '') + '</nav></div></article>';
+  }
+
+  /* ---------- a hymn, shown over the lesson ---------- */
+  function hymnView(h) {
+    var has = { en: h.stanzas.some(function (s) { return s.en && s.en.length; }), yo: h.stanzas.some(function (s) { return s.yo && s.yo.length; }) };
+    function side(l) {                                                  // a hymn the book has in one language only is shown in that one, and says so
+      var g = has[l] ? l : l === 'en' ? 'yo' : 'en';
+      return { l: g, name: (h.title && (h.title[g] || h.title.yo || h.title.en)) || '', note: g === l ? '' : '<p class="hymn-only">' + (l === 'en' ? 'The hymn book has this one in Yorùbá only.' : 'Èdè Gẹ̀ẹ́sì nìkan ni orin yìí wà.') + '</p>' };
+    }
+    var E = side('en'), Y = side('yo');
+    function lines(s, x) { var t = s[x.l] || []; return t.length ? '<p lang="' + x.l + '">' + t.map(function (q) { return '<span class="sung">' + esc(q) + '</span>'; }).join(' ') + '</p>' : ''; }
+    function head(x) { return '<h3 lang="' + x.l + '">' + esc(x.name) + '</h3>' + x.note; }
+    return '<div class="hymn-text' + (E.l === Y.l ? ' only-' + E.l : '') + '">' + pair(head(E), head(Y)) + h.stanzas.map(function (s) {
+      var r = s.type !== 'verse';
+      return '<section class="stanza' + (r ? ' refrain' : '') + '"><b class="st-n">' + (r ? T('Refrain', 'Ègbè') : esc(s.number || '')) + '</b>' + pair(lines(s, E), lines(s, Y)) + '</section>';
+    }).join('') + (h.author ? '<p class="credit">' + esc(h.author) + '</p>' : '') + '</div>';
   }
 
   /* ---------- Bible in One Year ---------- */
@@ -374,7 +390,7 @@
   DG.MON = MON; DG.MYO = MYO; DG.DAY = DAY; DG.DYO = DYO; DG.parts = parts; DG.add = add; DG.dow = dow; DG.longDate = longDate; DG.today = today; DG.bookDay = bookDay; DG.pickYear = pickYear; DG.sundayOf = sundayOf; DG.dayOfYear = dayOfYear;
   DG.versesHtml = versesHtml; DG.refAttr = refAttr; DG.parseRefs = parseRefs; DG.lessonCard = lessonCard; DG.T = T; DG.dawn = dawn;
   DG.bookFor = function (name) { return aliases()[fold(name)] || null; };
-  DG.views = { day: dayView, calendar: calendarView, lessons: lessonsView, lesson: lessonView, plan: planView, search: searchView, about: aboutView, app: appView };
+  DG.views = { day: dayView, calendar: calendarView, lessons: lessonsView, lesson: lessonView, hymn: hymnView, plan: planView, search: searchView, about: aboutView, app: appView };
   root.DG = DG;
   if (typeof module !== 'undefined' && module.exports) module.exports = DG;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

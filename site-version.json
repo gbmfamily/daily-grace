@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "installed": [
     {
       "version": "1.0.0",
@@ -12,6 +12,12 @@
       "title": "Shared links show the day's topic",
       "installedAt": "2026-12-28T18:16:36Z",
       "files": 8
+    },
+    {
+      "version": "1.2.0",
+      "title": "Hymns open inside the lesson",
+      "installedAt": "2026-12-28T19:06:52Z",
+      "files": 7
     }
   ]
 }

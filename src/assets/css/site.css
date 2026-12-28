@@ -154,6 +154,13 @@ dialog { border: 0; padding: 0; color: var(--ink); background: var(--bg); margin
 
 /* ── Footer ── */
 footer { background: #0a1522; color: rgba(255,255,255,.75); border-top: 4px solid; border-image: linear-gradient(90deg, #e84118 0 60%, #0043a8 60% 85%, #7ab317 85%) 1; margin-top: 40px; } .foot { max-width: 1120px; margin: 0 auto; padding: 32px 18px 26px; display: grid; gap: 26px; font-size: .94rem; } footer a { color: #fff; } footer h2 { color: #fff; font-size: 1.4rem; } .foot ul { display: flex; flex-wrap: wrap; gap: 4px 22px; } .foot li a { display: inline-block; padding: 9px 0; } .foot .fine { font-size: .84rem; opacity: .8; } @media (min-width: 800px) { .foot { grid-template-columns: 1.2fr 1fr; } .foot .fine { grid-column: 1 / -1; } }
+.hymn-text h3 { font-size: 1.6rem; line-height: 1.15; } .hymn-text h3[lang="yo"] { line-height: 1.3; } .hymn-only { font: 400 .9rem/1.5 var(--ui); color: var(--ink-2); margin-top: 6px; }
+.hymn-text .sung { display: block; padding-left: 1.1em; text-indent: -1.1em; }
+.stanza { position: relative; padding-left: 34px; margin-top: 22px; } .st-n { position: absolute; left: 0; top: .1em; font: 700 1.25rem/1.4 var(--ui); color: var(--red-ink); }
+.stanza.refrain { padding: 0 0 0 16px; margin-left: 34px; border-left: 3px solid var(--red-ink); } .refrain .st-n { position: static; display: block; font-size: .9rem; margin-bottom: 2px; }
+.reader .stanza .pair { line-height: 1.6; } :root[data-lang="both"] .stanza .pair { gap: 12px; } :root[data-lang="both"] .stanza .pair .yo { padding-top: 12px; } @media (min-width: 860px) { :root[data-lang="both"] .stanza .pair { gap: 44px; } :root[data-lang="both"] .stanza .pair .yo { padding-top: 0; } }
+:root[data-lang="both"] .hymn-text[class*="only-"] .pair { display: block; } :root[data-lang="both"] .only-yo .pair .en, :root[data-lang="both"] .only-en .pair .yo { display: none; } :root[data-lang="both"] .only-yo .pair .yo { border: 0; padding: 0; }
+.reader .more a.btn { margin: 0 auto; }
 @media print { .church, .bar, .tabs, footer, .doing, .oneyear, .note, .after, .week, .datebar .round { display: none !important; } .hero { background: none; color: #000; } .dawn { display: none; } .hero-in { padding: 0; } }
 
 /* ── Editions (only when there is more than one) ── */

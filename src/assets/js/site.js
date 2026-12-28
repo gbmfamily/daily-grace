@@ -138,6 +138,14 @@
     }).catch(function () { box.innerHTML = '<p class="miss">This part of the Bible is not on this device yet. Connect to the internet to open it.</p>'; });
   }
 
+  /* ── Hymns: only the ones the lessons call for, opened over the lesson ── */
+  function openHymn(n, link) {
+    var d = $('[data-reader]'), box = $('.text', d), out = '<div class="more"><a class="btn line" target="_blank" rel="noopener" href="' + esc(link) + '">Open in Hymns of Grace</a></div>';
+    $('h2', d).innerHTML = DG.T('Hymn ' + n, 'Orin ' + n); box.innerHTML = '<p class="loading">Opening…</p>';
+    if (!d.open) d.showModal(); box.scrollTop = 0;
+    json(API + 'hymns/' + n + '.json').then(function (h) { box.innerHTML = V.hymn(h) + out; }).catch(function () { box.innerHTML = '<p class="miss">This hymn is not on this device yet. Connect to the internet to open it.</p>' + out; });
+  }
+
   /* ── Sharing ── */
   function share(title, text, url) {
     if (navigator.share && !ONEPAGE) return navigator.share({ title: title, text: text, url: url }).catch(function () {});
@@ -226,6 +234,7 @@
     var bd = DG.bookDay(TODAY).date, pm = $('[data-plan-month="' + DG.parts(bd).m + '"]'); if (pm) pm.open = true;
     var nl = $('[data-next-lesson]'); if (nl) index().then(function (ix) { var s = DG.sundayOf(DG.bookDay(TODAY).date), l = find(ix.lessons, s); if (l) nl.innerHTML = DG.lessonCard(l, s === TODAY); });
     var q = $('#q'); if (q) { var v = ONEPAGE ? store.get('q', '') : new URLSearchParams(location.search).get('q') || ''; if (v) { q.value = v; search(v); } }
+    var hy = $('a[data-hymn]'); if (hy) json(API + 'hymns/' + hy.dataset.hymn + '.json').catch(function () {});   // ready before it is tapped, and kept for offline
     appPage();
   }
   function pickMonth(m) {
@@ -274,6 +283,7 @@
     else if (o.size) { store.set('size', +o.size); html.style.setProperty('--scale', o.size); press(); }
     else if (o.themeSet) { store.set('theme', o.themeSet); theme(); press(); }
     else if (o.ref) openRef(o.ref);
+    else if (o.hymn && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openHymn(+o.hymn, t.href); }
     else if (o.passage) {
       var b = t.nextElementSibling, open = t.getAttribute('aria-expanded') === 'true'; t.setAttribute('aria-expanded', !open); b.hidden = open;
       if (!open && !b.innerHTML) { b.innerHTML = '<p class="loading">Opening…</p>'; index().then(function () { return passage(parseRef(o.passage)); }).then(function (h) { b.innerHTML = h; }).catch(function () { b.innerHTML = '<p class="miss">Connect to the internet to open this passage.</p>'; }); }
