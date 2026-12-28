@@ -153,7 +153,11 @@ page({ path: '/404.html', file: '404.html', title: 'Not found', noindex: true, m
 if (!PREVIEW && has('admin/index.html')) { fs.cpSync(path.join(ROOT, 'admin'), path.join(OUT, 'admin'), { recursive: true }); ['render.js', 'import.js'].forEach((f) => fs.copyFileSync(path.join(ROOT, 'src/core', f), path.join(OUT, 'admin', f))); const h = path.join(OUT, 'admin/index.html'); fs.writeFileSync(h, fs.readFileSync(h, 'utf8').replace(/\.\.\/src\/core\//g, '').replace(/\.\.\/src\/assets\//g, '../assets/')); }
 
 /* API extras */
-days.forEach((x) => write('api/days/' + x.date + '.json', J(Object.assign({ url: BASE + DG.path.day(x.date) }, x))));
+const lesUrl = (l) => ({ date: l.date, en: l.en.topic, yo: l.yo.topic, url: BASE + DG.path.lesson(l.date) });
+days.forEach((x) => { const l = byLes[DG.sundayOf(x.date)]; write('api/days/' + x.date + '.json', J(Object.assign({ url: BASE + DG.path.day(x.date) }, x, l ? { sunday_school: lesUrl(l) } : {}))); });
+/* which lessons call for each hymn: the hymns site links back with this */
+const byHymn = {}; lessons.forEach((l) => { if (HYMNS[l.hymn]) (byHymn[l.hymn] = byHymn[l.hymn] || []).push(lesUrl(l)); });
+write('api/hymn-lessons.json', J({ updated: TODAY, hymns: byHymn }));
 const ls = (d) => fs.readdirSync(path.join(OUT, d)).map((f) => '/' + d + '/' + f);
 write('api/files.json', J({ core: ['/api/index.json', '/offline/', '/', '/search/', '/calendar/', '/sunday-school/', '/bible-in-one-year/', '/about/', '/app/'], years: Object.fromEntries(YEARS.map((y) => [y, [...new Set(days.filter((x) => x.year === y).map((x) => '/api/months/' + x.date.slice(0, 7) + '.json'))].concat([...new Set(lessons.filter((l) => l.year === y).flatMap((l) => ['/api/lessons/' + l.date + '.json'].concat(HYMNS[l.hymn] ? ['/api/hymns/' + l.hymn + '.json'] : [])))])])), bible: ls('api/bible/kjv').concat(ls('api/bible/oycb')) }));
 const shell = ['/', '/offline/', '/api/index.json', '/assets/css/site.css?v=' + V, '/assets/js/render.js?v=' + V, '/assets/js/site.js?v=' + V, '/assets/img/logo-240.jpg', '/site.webmanifest'].concat(ls('assets/fonts'));

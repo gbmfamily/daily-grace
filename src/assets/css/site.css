@@ -40,7 +40,8 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.1
 .church nav a { color: rgba(255,255,255,.82); font-weight: 600; font-size: .86rem; padding: 10px; } .church nav a:hover, .church nav a.is-on { color: #fff; } .church nav a.is-on { box-shadow: inset 0 -2px var(--red); }
 .menu-btn { display: none; margin-left: auto; width: 44px; height: 44px; color: #fff; place-items: center; margin-right: -10px; }
 .menu { background: var(--navy); padding: 4px 18px 16px; } .menu a { display: block; color: #fff; padding: 12px 0; font-weight: 600; border-top: 1px solid rgba(255,255,255,.1); }
-@media (max-width: 900px) { .church nav { display: none; } .menu-btn { display: grid; } }
+.church nav a, .church .home { white-space: nowrap; }
+@media (max-width: 980px) { .church nav { display: none; } .menu-btn { display: grid; } }
 
 /* ── Daily Grace bar ── */
 .bar { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); }
