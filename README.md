@@ -11,3 +11,9 @@ The Grace Bible Mission daily devotional online, in English and Yorùbá: a page
 - `docs/`: SETUP, CONSOLE, UPDATES, API.
 
 Release: commit, `node tools/make-update.js --since v<last> --version <new> --title "…"`, tag `v<new>`.
+
+## Search engines
+
+- Every day, lesson, the calendar, the lesson list, the theme page and the home page have a Yorùbá twin under `/yo/` (for example `/yo/2027/01/01/`). It holds the Yorùbá text only, and the two are tied together with `hreflang`. Choosing English or Both there turns it into the ordinary page in place (`leaveYo` in `src/assets/js/site.js`).
+- The home page is built with the day's reading in it. A build runs at 00:07 Nigeria time every day (`schedule` in `.github/workflows/deploy.yml`). If a build is late or missed, the page notices the date and draws the right reading itself. GitHub pauses scheduled builds after 60 days without a commit; any push or the Actions tab turns them on again.
+- `sitemap.xml` dates come from the git history (`src/lastmod.js`), so they move only when the words change.

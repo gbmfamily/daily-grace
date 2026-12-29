@@ -84,8 +84,11 @@
     app: function () { return '/app/'; }
   };
   DG.linkMode = 'path';
+  /* '/yo' on the Yorùbá pages (/yo/2027/01/01/), so their links lead to other Yorùbá pages. */
+  DG.prefix = '';
+  var IN_YO = { home: 1, day: 1, calendar: 1, lessons: 1, lesson: 1, about: 1 };
   function href(kind, arg) {
-    if (DG.linkMode === 'path') return P[kind](arg);
+    if (DG.linkMode === 'path') return (IN_YO[kind] ? DG.prefix : '') + P[kind](arg);
     if (kind === 'home') return '#today';
     if (kind === 'day') return '#day-' + arg;
     if (kind === 'lesson') return '#lesson-' + arg;

@@ -8,7 +8,7 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..'), PREVIEW = process.argv.includes('--preview'), OUT = path.join(ROOT, PREVIEW ? '_preview' : '_site');
 const DG = require('./core/render.js'); require('./core/shell.js');
-const { esc } = DG;
+const { esc } = DG, { changed, newest } = require('./lastmod.js');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const has = (p) => fs.existsSync(path.join(ROOT, p));
 const site = read('data/site.json'), books = read('data/books.json');
@@ -116,37 +116,77 @@ function picture(key) {
   return { url: BASE + '/assets/share/' + j.name + '.jpg?v=' + crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 6), alt: j.kicker + ', ' + j.when + ': ' + j.title };   // a new address when the topic changes, so WhatsApp fetches it again
 }
 
+/* A Yorùbá page opens in Yorùbá whatever was chosen before; a first-time reader keeps Yorùbá from there on. */
+const PRE_YO = PRE.replace("h.dataset.lang=g('lang','en')", "h.dataset.lang='yo';if(localStorage.getItem('dg.lang')==null)localStorage.setItem('dg.lang','\"yo\"')").replace("dataset.lang='en'", "dataset.lang='yo'");
+/* The home page holds the reading of the day it was built (a build runs just after midnight in Nigeria). Opened on any other
+   day, that reading stays hidden and site.js draws the right one, as it always has. */
+const BUILT_FOR = DG.today();
+const STALE = `<script>try{if(new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Lagos'})!=='${BUILT_FOR}')document.documentElement.dataset.stale=''}catch(e){document.documentElement.dataset.stale=''}</script><style>html:not([data-stale]) .opening,html[data-stale] #main>.day{display:none}</style>`;
+/* Leaves out the English half of a page. */
+function yoOnly(html) {
+  let out = '', i = 0; const re = /<(span|div) class="en">/g;
+  for (let m; (m = re.exec(html));) {
+    const t = new RegExp('<(/?)' + m[1] + '\\b[^>]*>', 'g'); t.lastIndex = m.index; let depth = 0, q;
+    while ((q = t.exec(html))) { depth += q[1] ? -1 : 1; if (!depth) break; }
+    out += html.slice(i, m.index); i = re.lastIndex = t.lastIndex;
+  }
+  return out + html.slice(i);
+}
+/* One page in English (with both languages inside, as readers switch between them) and its Yorùbá twin under /yo/. */
+function both(p, yo) {
+  page(Object.assign({}, p, { main: p.main(), twin: yo ? p.path : '' }));
+  if (!yo) return;
+  DG.prefix = '/yo'; page(Object.assign({}, p, yo, { lang: 'yo', path: '/yo' + p.path, main: yoOnly(p.main()), twin: p.path })); DG.prefix = '';
+}
+const CHURCH = { '@type': 'Organization', '@id': site.churchUrl + '/#organization', name: site.church, url: site.churchUrl + '/', logo: BASE + '/assets/img/logo-240.jpg' };
+const crumbs = (...c) => ({ '@type': 'BreadcrumbList', itemListElement: c.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: BASE + p })) });
+const article = (o, pic, date) => Object.assign({ '@type': 'Article' }, o, { mainEntityOfPage: o.url, image: picture(pic).url, isAccessibleForFree: true, author: CHURCH, publisher: CHURCH }, date <= BUILT_FOR ? { datePublished: date } : {});
+const graph = (...g) => ({ '@context': 'https://schema.org', '@graph': g });
 function page(p) {
-  const url = BASE + p.path, title = p.title ? p.title + ' · Daily Grace' : 'Daily Grace · Grace Bible Mission daily devotional', desc = p.description || site.description, pic = picture(p.pic);
+  const yo = p.lang === 'yo', name = yo ? site.nameYo : 'Daily Grace', url = BASE + p.path, title = p.title ? p.title + ' · ' + name : yo ? site.nameYo + ' (Daily Grace) · ' + site.church : 'Daily Grace · Grace Bible Mission daily devotional', desc = p.description || site.description, pic = picture(p.pic);
   write(p.file || p.path.slice(1) + 'index.html', `<!DOCTYPE html>
-<html lang="en" data-lang="en"><head><meta charset="utf-8">
+<html lang="${yo ? 'yo' : 'en'}" data-lang="${yo ? 'yo' : 'en'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${esc(url)}">${p.noindex ? '<meta name="robots" content="noindex">' : ''}
-<meta name="theme-color" content="#0d1b2a"><meta property="og:type" content="${p.article ? 'article' : 'website'}"><meta property="og:site_name" content="Daily Grace"><meta property="og:title" content="${esc(p.title || 'Daily Grace')}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(pic.url)}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(pic.alt)}"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${esc(url)}">${p.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'}${p.twin ? ['en', 'yo', 'x-default'].map((l) => `<link rel="alternate" hreflang="${l}" href="${esc(BASE + (l === 'yo' ? '/yo' : '') + p.twin)}">`).join('') : ''}
+<meta name="theme-color" content="#0d1b2a"><meta property="og:type" content="${p.article ? 'article' : 'website'}"><meta property="og:site_name" content="Daily Grace"><meta property="og:locale" content="${yo ? 'yo_NG' : 'en_NG'}"><meta property="og:title" content="${esc(p.title || name)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(pic.url)}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(pic.alt)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/fonts/fonts.css"><link rel="stylesheet" href="/assets/css/site.css?v=${V}">${PRE}
+<link rel="stylesheet" href="/assets/fonts/fonts.css"><link rel="stylesheet" href="/assets/css/site.css?v=${V}">${yo ? PRE_YO : PRE}${p.fresh ? STALE : ''}
 ${p.ld ? `<script type="application/ld+json">${JSON.stringify(p.ld).replace(/</g, '\\u003c')}</script>` : ''}</head>
-<body data-page="${p.page || ''}" data-year="${Y}">${DG.shell(site, p.tab, p.main)}
+<body data-page="${p.page || ''}" data-year="${Y}"${yo ? ' data-yo' : ''}>${DG.shell(site, p.tab, p.main)}
 <script src="/assets/js/render.js?v=${V}" defer></script><script src="/assets/js/site.js?v=${V}" defer></script></body></html>
 `);
 }
 const ix = (d) => index.days.find((x) => x.date === d);
 const cut = (s, n) => s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…';
-page({ path: '/', page: 'home', tab: 'home', main: '<div class="wrap loading">Opening today’s reading…<noscript> <a href="/calendar/">Pick a day from the calendar</a>.</noscript></div>', ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Daily Grace', url: BASE + '/', inLanguage: ['en', 'yo'], publisher: { '@type': 'Organization', name: site.church, url: site.churchUrl } } });
+const dayMain = (x, state) => DG.views.day(x, { state, prev: ix(DG.add(x.date, -1)), next: ix(DG.add(x.date, 1)), lesson: index.lessons.find((l) => l.date === DG.sundayOf(x.date)) });
+const now = DG.bookDay(BUILT_FOR), oneLine = (t) => DG.plain(t || '').replace(/\s+/g, ' ').trim();
+const siteLd = graph({ '@type': 'WebSite', '@id': BASE + '/#website', name: 'Daily Grace', alternateName: [site.nameYo, 'Daily Grace Devotional'], url: BASE + '/', inLanguage: ['en', 'yo'], publisher: CHURCH });
+both({ path: '/', page: 'home', tab: 'home', fresh: true, main: () => '<div class="wrap loading opening">Opening today’s reading…</div>' + dayMain(byDay[now.date], now.state), ld: siteLd },
+  { description: site.nameYo + ' ti Grace Bible Mission: Bíbélì kíkà àti àdúrà fún ọjọ́ kọ̀ọ̀kan ní èdè Yorùbá, pẹ̀lú ẹ̀kọ́ Ilé-Ẹ̀kọ́ Ọjọ́ Ìsinmi.' });
 page({ path: '/offline/', page: 'offline', noindex: true, main: '<div class="wrap loading">Opening the saved copy…</div>' });
-days.forEach((x) => page({
-  path: DG.path.day(x.date), pic: 'day' + x.date, tab: 'home', article: true, title: DG.titleCase(x.en.title) + ', ' + DG.longDate(x.date, 'en'), description: cut(x.en.scripture + '. ' + x.en.key_verse + ' ' + DG.plain(x.en.body), 190),
-  main: DG.views.day(x, { prev: ix(DG.add(x.date, -1)), next: ix(DG.add(x.date, 1)), lesson: index.lessons.find((l) => l.date === DG.sundayOf(x.date)) }),
-  ld: { '@context': 'https://schema.org', '@type': 'Article', headline: DG.titleCase(x.en.title), alternativeHeadline: DG.titleCase(x.yo.title), datePublished: x.date, inLanguage: ['en', 'yo'], url: BASE + DG.path.day(x.date), author: { '@type': 'Organization', name: site.church }, publisher: { '@type': 'Organization', name: site.church, url: site.churchUrl } }
-}));
-lessons.forEach((l, i) => page({ path: DG.path.lesson(l.date), pic: 'lesson' + l.date, tab: 'lessons', article: true, title: DG.titleCase(l.en.topic) + ', Sunday School ' + DG.longDate(l.date, 'en', true).replace('Sunday ', ''), description: cut('Sunday School lesson from ' + l.en.scripture + '. ' + l.en.introduction, 190), main: DG.views.lesson(l, { prev: index.lessons[i - 1], next: index.lessons[i + 1] }) }));
-page({ path: '/calendar/', tab: 'calendar', title: 'Calendar', main: '<div class="calendar-page">' + DG.views.calendar(index, 1).replace(/(data-month-panel="\d+") hidden/g, '$1') + '</div>' });
-page({ path: '/sunday-school/', tab: 'lessons', title: 'Sunday School lessons', main: DG.views.lessons(index) });
-page({ path: '/bible-in-one-year/', tab: 'plan', title: 'Bible in One Year', main: DG.views.plan(index) });
-page({ path: '/search/', tab: 'search', title: 'Search', main: DG.views.search() });
-page({ path: '/about/', title: book[Y].en.theme || 'Theme of the year', main: DG.views.about(book[Y]) });
-page({ path: '/app/', title: 'Keep it on your phone', main: DG.views.app() });
+days.forEach((x) => {
+  const path_ = DG.path.day(x.date), T = (l) => DG.titleCase(x[l].title), about = (l) => cut(x[l].scripture + '. ' + x[l].key_verse + ' ' + DG.plain(x[l].body), 190);
+  const ld = (l, p) => graph(article({ headline: T(l), alternativeHeadline: T(l === 'en' ? 'yo' : 'en'), articleSection: 'Daily devotional', inLanguage: l, url: BASE + p }, 'day' + x.date, x.date), crumbs([l === 'en' ? 'Daily Grace' : site.nameYo, l === 'en' ? '/' : '/yo/'], [l === 'en' ? 'Calendar' : 'Kàlẹ́ńdà', (l === 'en' ? '' : '/yo') + '/calendar/'], [T(l), p]));
+  both({ path: path_, pic: 'day' + x.date, tab: 'home', article: true, title: T('en') + ', ' + DG.longDate(x.date, 'en'), description: about('en'), main: () => dayMain(x), ld: ld('en', path_) },
+    x.only !== 'en' && { title: T('yo') + ', ' + DG.longDate(x.date, 'yo'), description: about('yo'), ld: ld('yo', '/yo' + path_) });
+});
+lessons.forEach((l, i) => {
+  const path_ = DG.path.lesson(l.date), T = (g) => DG.titleCase(l[g].topic);
+  const ld = (g, p) => graph(article({ headline: T(g), alternativeHeadline: T(g === 'en' ? 'yo' : 'en'), articleSection: 'Sunday School', inLanguage: g, url: BASE + p }, 'lesson' + l.date, l.date), crumbs([g === 'en' ? 'Daily Grace' : site.nameYo, g === 'en' ? '/' : '/yo/'], [g === 'en' ? 'Sunday School' : 'Ilé-Ẹ̀kọ́ Ọjọ́ Ìsinmi', (g === 'en' ? '' : '/yo') + '/sunday-school/'], [T(g), p]));
+  both({ path: path_, pic: 'lesson' + l.date, tab: 'lessons', article: true, title: T('en') + ', Sunday School ' + DG.longDate(l.date, 'en', true).replace('Sunday ', ''), description: cut('Sunday School lesson from ' + l.en.scripture + '. ' + l.en.introduction, 190), main: () => DG.views.lesson(l, { prev: index.lessons[i - 1], next: index.lessons[i + 1] }), ld: ld('en', path_) },
+    l.only !== 'en' && { title: T('yo') + ', Ilé-Ẹ̀kọ́ Ọjọ́ Ìsinmi, ' + DG.longDate(l.date, 'yo').replace(/^[^,]*, /, ''), description: cut(l.yo.scripture + '. ' + l.yo.introduction, 190), ld: ld('yo', '/yo' + path_) });
+});
+const B = book[Y], nLes = lessons.filter((l) => l.year === Y).length;
+both({ path: '/calendar/', tab: 'calendar', title: Y + ' devotional calendar', description: `Every day of the ${Y} Daily Grace devotional by month, with its topic and Bible reading. Pick a date to read that day, in English or Yorùbá.`, main: () => '<div class="calendar-page">' + DG.views.calendar(index, 1).replace(/(data-month-panel="\d+") hidden/g, '$1') + '</div>' },
+  { title: 'Kàlẹ́ńdà ' + Y, description: `Gbogbo ọjọ́ inú ọdún ${Y}, pẹ̀lú àkòrí àti Bíbélì kíkà fún ọjọ́ kọ̀ọ̀kan. ${site.nameYo}, Grace Bible Mission.` });
+both({ path: '/sunday-school/', tab: 'lessons', title: `Sunday School lessons ${Y}`, description: `All ${nLes} Grace Bible Mission Sunday School lessons for ${Y}: the topic, Bible passage, memory verse, outline and hymn for each Sunday, in English and Yorùbá. Free to read.`, main: () => DG.views.lessons(index) },
+  { title: 'Ilé-Ẹ̀kọ́ Ọjọ́ Ìsinmi ' + Y, description: `Ẹ̀kọ́ ${nLes}, ọ̀kan fún ọjọ́ ìsinmi kọ̀ọ̀kan ọdún ${Y}. Ilé-Ẹ̀kọ́ Ọjọ́ Ìsinmi, Grace Bible Mission.` });
+page({ path: '/bible-in-one-year/', tab: 'plan', title: `Bible in One Year reading plan ${Y}`, description: `Read the whole Bible in ${Y}, a few chapters a day. Tick each reading as you go and open it on the page in the King James Version or in Yorùbá.`, main: DG.views.plan(index) });
+page({ path: '/search/', tab: 'search', title: 'Search', noindex: true, description: 'Search the Daily Grace devotional and Sunday School lessons by word, Bible passage or date, in English or Yorùbá.', main: DG.views.search() });
+both({ path: '/about/', title: (B.en.theme || 'Theme of the year') + `, our theme for ${Y}`, description: cut(`The Grace Bible Mission theme for ${Y}${B.en.theme_ref ? ', from ' + B.en.theme_ref : ''}, with the year’s confession and the foreword to Daily Grace. ` + oneLine(B.en.confession), 190), main: () => DG.views.about(B) },
+  B.yo.theme && { title: B.yo.theme + ', ' + Y, description: cut([B.yo.theme_ref, oneLine(B.yo.confession || B.yo.foreword)].filter(Boolean).join('. '), 190) });
+page({ path: '/app/', title: 'Keep it on your phone', description: 'Put the Daily Grace devotional on your phone like an app and save the whole year, with the Bible, to read without data. Free, and no app store needed.', main: DG.views.app() });
 page({ path: '/404.html', file: '404.html', title: 'Not found', noindex: true, main: '<div class="wrap miss"><h1>That page is not here</h1><p><a href="/">Open today’s reading</a> or <a href="/calendar/">pick a day</a>.</p></div>' });
 
 /* the console */
@@ -163,8 +203,16 @@ write('api/files.json', J({ core: ['/api/index.json', '/offline/', '/', '/search
 const shell = ['/', '/offline/', '/api/index.json', '/assets/css/site.css?v=' + V, '/assets/js/render.js?v=' + V, '/assets/js/site.js?v=' + V, '/assets/img/logo-240.jpg', '/site.webmanifest'].concat(ls('assets/fonts'));
 write('sw.js', fs.readFileSync(path.join(ROOT, 'src/sw.js'), 'utf8').replace('__VERSION__', V).replace('__SHELL__', JSON.stringify(shell)));
 write('site.webmanifest', JSON.stringify({ id: '/', name: 'Daily Grace', short_name: 'Daily Grace', lang: 'en', start_url: '/?source=app', scope: '/', display: 'standalone', background_color: '#0d1b2a', theme_color: '#0d1b2a', description: site.description, icons: [['icon-192.png', '192x192', 'any'], ['icon-512.png', '512x512', 'any'], ['icon-maskable-512.png', '512x512', 'maskable']].map((i) => ({ src: '/assets/img/' + i[0], sizes: i[1], type: 'image/png', purpose: i[2] })) }, null, 2));
+/* The sitemap: English and Yorùbá pages, each with the day its words last changed (src/lastmod.js). */
+const mod = {}, put = (o) => Object.keys(o).forEach((k) => { if (!mod[k] || o[k] > mod[k]) mod[k] = o[k]; });
+const each = (f, url) => YEARS.filter((y) => has(`data/${y}/${f}.json`)).forEach((y) => { const c = changed(`data/${y}/${f}.json`, (j) => Object.fromEntries(j[f].map((x) => [x.date, x]))); put(Object.fromEntries(Object.keys(c).map((d) => [url(d), c[d]]))); });
+each('days', DG.path.day); each('lessons', DG.path.lesson);
+const last = (l) => newest(l.map((u) => mod[u]));
+mod['/calendar/'] = mod['/bible-in-one-year/'] = last(days.map((x) => DG.path.day(x.date))); mod['/sunday-school/'] = last(lessons.map((l) => DG.path.lesson(l.date)));
+mod['/about/'] = changed(`data/${Y}/book.json`, (j) => ({ book: j })).book; if (Object.keys(mod).some((k) => mod[k])) mod['/'] = BUILT_FOR;   // a new reading every day
 const urls = ['/', '/calendar/', '/sunday-school/', '/bible-in-one-year/', '/about/', '/app/'].concat(days.map((x) => DG.path.day(x.date)), lessons.map((l) => DG.path.lesson(l.date)));
-write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => '<url><loc>' + BASE + u + '</loc></url>').join('\n') + '\n</urlset>\n');
+const yoUrls = urls.map((u) => '/yo' + u).filter((u) => fs.existsSync(path.join(OUT, u, 'index.html')));
+write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.concat(yoUrls).map((u) => { const d = mod[u.replace(/^\/yo\//, '/')]; return '<url><loc>' + BASE + u + '</loc>' + (d ? '<lastmod>' + d + '</lastmod>' : '') + '</url>'; }).join('\n') + '\n</urlset>\n');
 write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ' + BASE + '/sitemap.xml\n'); write('CNAME', BASE.replace(/^https?:\/\//, '') + '\n'); write('.nojekyll', '');
 notes.forEach((n) => console.log('Note: ' + n));
-console.log(`Built ${days.length} days, ${lessons.length} lessons → _site (assets v${V})`);
+console.log(`Built ${days.length} days, ${lessons.length} lessons, ${yoUrls.length} Yorùbá pages → _site (assets v${V})`);

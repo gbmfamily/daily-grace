@@ -64,12 +64,12 @@
   }
   function show(route) {
     var main = $('#main');
-    return draw(route).then(function (h) { main.innerHTML = h; enhance(); }).catch(function () {
+    return draw(route).then(function (h) { main.innerHTML = h; delete html.dataset.stale; enhance(); }).catch(function () {
       main.innerHTML = '<div class="wrap miss"><h1>Not saved on this device yet</h1><p>Connect to the internet to open this page, or save the whole year from <a href="' + DG.href('app') + '">Keep it on your phone</a>.</p></div>';
     });
   }
   function routeOf(path) {
-    var m;
+    var m; path = path.replace(/^\/yo\//, '/');
     if ((m = /^\/(\d{4})\/(\d\d)\/(\d\d)\/?$/.exec(path))) return ['day', m[1] + '-' + m[2] + '-' + m[3]];
     if ((m = /^\/sunday-school\/(\d{4}-\d\d-\d\d)\/?$/.exec(path))) return ['lesson', m[1]];
     return { '/calendar/': ['calendar'], '/sunday-school/': ['lessons'], '/bible-in-one-year/': ['plan'], '/search/': ['search'], '/about/': ['about'], '/app/': ['app'] }[path] || ['home'];
@@ -83,7 +83,19 @@
   }
 
   /* ── Settings ── */
-  function setLang(l) { store.set('lang', l); html.dataset.lang = l; press(); }
+  function setLang(l) { store.set('lang', l); if (DG.prefix && l !== 'yo') { leaveYo(l); return; } html.dataset.lang = l; press(); }
+  /* A Yorùbá page (/yo/...) holds the Yorùbá text only. Asked for English or both, it becomes the ordinary page, in place. */
+  function leaveYo(l) {
+    var path = location.pathname.replace(/^\/yo/, ''), r = routeOf(path), on = $('.months .is-on');
+    if (r[0] === 'calendar' && on) r = ['calendar', on.dataset.month];
+    DG.prefix = '';
+    draw(r).then(function (h) {
+      $('#main').innerHTML = h; delete html.dataset.stale; html.dataset.lang = l; html.lang = 'en'; history.replaceState(null, '', path + location.hash);
+      $$('a[href^="/yo/"]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').slice(3)); });
+      var t = $('#main h1 .en'); if (t) doc.title = DG.titleCase(t.textContent) + ' · Daily Grace';
+      enhance();
+    }).catch(function () { location.assign(path); });
+  }
   function theme() { var t = store.get('theme', 'auto'); if (t === 'auto') { if (CFG.keepTheme) return; t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } html.dataset.theme = t; }
   function press() {
     var l = html.dataset.lang, s = String(store.get('size', 1)), t = store.get('theme', 'auto');
@@ -313,7 +325,12 @@
     var go = function () { var r = routeOfHash(location.hash); $$('dialog[open]').forEach(function (d) { d.close(); }); doc.body.dataset.page = r[0] === 'day' ? 'home' : r[0] === 'lesson' ? 'lessons' : r[0]; show(r).then(function () { window.scrollTo(0, 0); }); };
     window.addEventListener('hashchange', function () { if (location.hash !== '#main') go(); }); go();
   } else {
-    if (doc.body.dataset.page === 'offline') show(routeOf(location.pathname)); else if (doc.body.dataset.page === 'home') show(['home']); else { enhance(); var rt = routeOf(location.pathname); if (rt[0] === 'day' || rt[0] === 'lesson') DG.YEAR = +rt[1].slice(0, 4); else { var hr = /^#m-(\d+)$/.exec(location.hash); freshen(rt[0] === 'calendar' ? ['calendar', hr ? hr[1] : ''] : rt); } }
+    if ('yo' in doc.body.dataset) DG.prefix = '/yo';
+    if (doc.body.dataset.page === 'offline') { if (/^\/yo\//.test(location.pathname)) html.dataset.lang = 'yo'; show(routeOf(location.pathname)); }
+    else if (doc.body.dataset.page === 'home') {
+      if ('stale' in html.dataset || !$('#main .day')) show(['home']);
+      else { enhance(); index().then(function () { DG.YEAR = DG.pickYear(TODAY); return day(DG.bookDay(TODAY).date); }).catch(function () {}); }   // already in the page; the month is fetched so tomorrow opens offline
+    } else { enhance(); var rt = routeOf(location.pathname); if (rt[0] === 'day' || rt[0] === 'lesson') DG.YEAR = +rt[1].slice(0, 4); else { var hr = /^#m-(\d+)$/.exec(location.hash); freshen(rt[0] === 'calendar' ? ['calendar', hr ? hr[1] : ''] : rt); } }
     if ($('[data-month-panel]')) { var hm = /^#m-(\d+)$/.exec(location.hash); pickMonth(hm ? hm[1] : DG.parts(DG.bookDay(TODAY).date).m); var on = $('.months .is-on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - 120; window.addEventListener('hashchange', function () { var h = /^#m-(\d+)$/.exec(location.hash); if (h) pickMonth(h[1]); }); }
     if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('/sw.js').catch(function () {});
     doc.addEventListener('visibilitychange', function () { if (!doc.hidden && doc.body.dataset.page === 'home' && DG.today() !== TODAY && !CFG.today) location.reload(); });

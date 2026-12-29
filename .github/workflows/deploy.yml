@@ -3,6 +3,9 @@ name: Build and deploy
 on:
   push:
     branches: [main]
+  # Just after midnight in Nigeria, so the home page holds the new day's reading
+  schedule:
+    - cron: '7 23 * * *'
   workflow_dispatch:
 
 permissions:
@@ -18,7 +21,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # The whole history: the sitemap says when each page last changed (src/lastmod.js)
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
