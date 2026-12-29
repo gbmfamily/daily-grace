@@ -5,59 +5,6 @@
   "siteUrl": "https://dailygrace.gbmfamily.org",
   "churchUrl": "https://gbmfamily.org",
   "description": "The Grace Bible Mission daily devotional, in English and Yorùbá: a reading, a key verse and a prayer for every day of the year, with the weekly Sunday School lesson and a Bible in One Year plan. Free to read.",
-  "menu": [
-    {
-      "label": "Our Church",
-      "links": [
-        {
-          "label": "About GBM",
-          "url": "https://gbmfamily.org/about/"
-        },
-        {
-          "label": "Pastors & Leaders",
-          "url": "https://gbmfamily.org/people/"
-        },
-        {
-          "label": "Assemblies",
-          "url": "https://gbmfamily.org/assemblies/"
-        },
-        {
-          "label": "Fellowships",
-          "url": "https://gbmfamily.org/fellowships/"
-        }
-      ]
-    },
-    {
-      "label": "Programmes",
-      "links": [
-        {
-          "label": "All programmes",
-          "url": "https://gbmfamily.org/programmes/"
-        },
-        {
-          "label": "Church calendar",
-          "url": "https://gbmfamily.org/calendar/"
-        }
-      ]
-    },
-    {
-      "label": "Resources",
-      "links": [
-        {
-          "label": "Hymns",
-          "url": "https://hymns.gbmfamily.org/"
-        },
-        {
-          "label": "Daily Grace",
-          "url": "https://dailygrace.gbmfamily.org/"
-        }
-      ]
-    }
-  ],
-  "visitUs": {
-    "label": "Visit Us",
-    "url": "https://gbmfamily.org/about/#contact"
-  },
   "motto": "Preach · Teach · Disciple",
   "verse": "Colossians 1:28 · II Timothy 2:2",
   "copyright": "Daily Grace © Grace Bible Mission. All rights reserved.",

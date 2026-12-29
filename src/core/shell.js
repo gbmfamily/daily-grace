@@ -5,7 +5,7 @@
   DG.shell = function (site, active, main, img) {
     var h = DG.href, I = DG.I, T = DG.T, esc = DG.esc;
     img = img || '/assets/img/';
-    // The church menu (data/site.json → menu), the same on all three sites
+    // The church menu (from the church site, src/church.js), the same on all three sites
     var here = function (l) { return l.url === site.siteUrl + '/'; };
     var links = function (g, id) { return '<ul' + (id ? ' class="gm-drop" id="' + id + '"' : '') + '>' + g.links.map(function (l) { return '<li><a href="' + (here(l) ? h('home') : esc(l.url)) + '"' + (here(l) ? ' aria-current="true"' : '') + '>' + esc(l.label) + '</a></li>'; }).join('') + '</ul>'; };
     var visit = '<a class="gm-cta" href="' + esc(site.visitUs.url) + '">' + esc(site.visitUs.label) + '</a>';

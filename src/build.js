@@ -43,7 +43,7 @@ const days = Object.keys(byDay).sort().map((d) => byDay[d]), lessons = Object.ke
 if (!days.length) throw new Error('No day has any text.');
 DG.YEARS = YEARS; DG.DATES = {}; days.forEach((x) => { DG.DATES[x.date] = 1; });
 DG.YEAR = DG.pickYear(DG.today()); const Y = DG.YEAR;
-const BASE = site.siteUrl.replace(/\/$/, ''), CHURCH = require('./church.js')(site, read('data/church.json'), site.siteUrl.replace(/\/$/, '') + '/assets/img/logo-240.jpg'), // also fills in the address, email, phone and social links
+const BASE = site.siteUrl.replace(/\/$/, ''), { ld: CHURCH, record: CHURCH_RECORD } = require('./church.js')(site, read('data/church.json'), site.siteUrl.replace(/\/$/, '') + '/assets/img/logo-240.jpg'), // also fills in the address, email, phone, social links and main menu
   TODAY = new Date().toISOString().slice(0, 10);
 const write = (rel, c) => { const p = path.join(OUT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, c); };
 const J = (v) => JSON.stringify(v) + '\n';
@@ -197,6 +197,7 @@ const lesUrl = (l) => ({ date: l.date, en: l.en.topic, yo: l.yo.topic, url: BASE
 days.forEach((x) => { const l = byLes[DG.sundayOf(x.date)]; write('api/days/' + x.date + '.json', J(Object.assign({ url: BASE + DG.path.day(x.date) }, x, l ? { sunday_school: lesUrl(l) } : {}))); });
 /* which lessons call for each hymn: the hymns site links back with this */
 const byHymn = {}; lessons.forEach((l) => { if (HYMNS[l.hymn]) (byHymn[l.hymn] = byHymn[l.hymn] || []).push(lesUrl(l)); });
+write('api/church.json', CHURCH_RECORD); // what this build took from the church site: .github/workflows/church-watch.yml compares it
 write('api/hymn-lessons.json', J({ updated: TODAY, hymns: byHymn }));
 const ls = (d) => fs.readdirSync(path.join(OUT, d)).map((f) => '/' + d + '/' + f);
 write('api/files.json', J({ core: ['/api/index.json', '/offline/', '/', '/search/', '/calendar/', '/sunday-school/', '/bible-in-one-year/', '/about/', '/app/'], years: Object.fromEntries(YEARS.map((y) => [y, [...new Set(days.filter((x) => x.year === y).map((x) => '/api/months/' + x.date.slice(0, 7) + '.json'))].concat([...new Set(lessons.filter((l) => l.year === y).flatMap((l) => ['/api/lessons/' + l.date + '.json'].concat(HYMNS[l.hymn] ? ['/api/hymns/' + l.hymn + '.json'] : [])))])])), bible: ls('api/bible/kjv').concat(ls('api/bible/oycb')) }));
