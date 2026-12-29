@@ -356,8 +356,9 @@
    "date": "2027-05-09",
    "lang": "both",
    "kind": "lesson-hymn",
-   "note": "Hymn number differs: English 563, Yorùbá 568. The site shows 563.",
-   "page": 104
+   "note": "Hymn number differs: English 563, Yorùbá 568. The church chose 563.",
+   "page": 104,
+   "fixed": true
   },
   {
    "date": "2027-05-09",
