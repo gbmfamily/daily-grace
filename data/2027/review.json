@@ -5,8 +5,9 @@
    "date": "2027-01-01",
    "lang": "both",
    "kind": "body-reference-differs",
-   "note": "Scripture references in the text differ: English has 1:6, Yorùbá has 11:6.",
-   "page": 3
+   "note": "Scripture references in the text differ: English has 1:6, Yorùbá has 11:6. Both now read Hebrews 11:6.",
+   "page": 3,
+   "fixed": true
   },
   {
    "date": "2027-01-23",
@@ -20,8 +21,9 @@
    "date": "2027-01-24",
    "lang": "both",
    "kind": "lesson-reading",
-   "note": "Scripture differs: English \"Psalm 145:1, 10–21\", Yorùbá \"Sáàmù 145:1, 10–20\"",
-   "page": 18
+   "note": "Scripture differs: English \"Psalm 145:1, 10–21\", Yorùbá \"Sáàmù 145:1, 10–20\" Both now read 145:1, 10–21 (the lesson covers verse 21).",
+   "page": 18,
+   "fixed": true
   },
   {
    "date": "2027-02-03",
@@ -35,8 +37,9 @@
    "date": "2027-02-06",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 17 in the KJV (55% of the words). Another translation may have been used.",
-   "page": 32
+   "note": "Key verse does not match V. 17 in the KJV (55% of the words). Another translation may have been used. Two misprints in the verse corrected (\"enemy falls\", \"be glad\").",
+   "page": 32,
+   "fixed": true
   },
   {
    "date": "2027-02-07",
@@ -122,22 +125,25 @@
    "date": "2027-03-02",
    "lang": "both",
    "kind": "verse-differs",
-   "note": "Key verse number differs: English \"V. 8\", Yorùbá \"none printed\"",
-   "page": 54
+   "note": "Key verse number differs: English \"V. 8\", Yorùbá \"none printed\" The Yorùbá page now gives the verse number.",
+   "page": 54,
+   "fixed": true
   },
   {
    "date": "2027-03-04",
    "lang": "both",
    "kind": "verse-differs",
-   "note": "Key verse number differs: English \"V.16\", Yorùbá \"Ẹsẹ 15\"",
-   "page": 54
+   "note": "Key verse number differs: English \"V.16\", Yorùbá \"Ẹsẹ 15\" Both now read verse 15.",
+   "page": 54,
+   "fixed": true
   },
   {
    "date": "2027-03-04",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V.16 in the KJV (40% of the words). The words match Ezekiel 44:15.",
-   "page": 54
+   "note": "Key verse does not match V.16 in the KJV (40% of the words). The words match Ezekiel 44:15. The reference now reads verse 15.",
+   "page": 54,
+   "fixed": true
   },
   {
    "date": "2027-03-05",
@@ -167,8 +173,9 @@
    "date": "2027-03-09",
    "lang": "both",
    "kind": "body-reference-differs",
-   "note": "Scripture references in the text differ: English has 8:2, Yorùbá has 8:1.",
-   "page": 59
+   "note": "Scripture references in the text differ: English has 8:2, Yorùbá has 8:1. Both now read 8:1–13, as in the reading.",
+   "page": 59,
+   "fixed": true
   },
   {
    "date": "2027-03-09",
@@ -206,8 +213,9 @@
    "date": "2027-03-17",
    "lang": "both",
    "kind": "verse-differs",
-   "note": "Key verse number differs: English \"V. 21\", Yorùbá \"none printed\"",
-   "page": 66
+   "note": "Key verse number differs: English \"V. 21\", Yorùbá \"none printed\" The Yorùbá page now gives the verse number.",
+   "page": 66,
+   "fixed": true
   },
   {
    "date": "2027-03-18",
@@ -221,8 +229,9 @@
    "date": "2027-03-25",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 11; TPT in the KJV (54% of the words). Another translation may have been used.",
-   "page": 72
+   "note": "Key verse does not match V. 11; TPT in the KJV (54% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 72,
+   "fixed": true
   },
   {
    "date": "2027-03-28",
@@ -236,8 +245,9 @@
    "date": "2027-04-01",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 22 in the KJV (54% of the words). Another translation may have been used.",
-   "page": 78
+   "note": "Key verse does not match V. 22 in the KJV (54% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 78,
+   "fixed": true
   },
   {
    "date": "2027-04-02",
@@ -251,14 +261,16 @@
    "date": "2027-04-04",
    "lang": "en",
    "kind": "lesson-text",
-   "note": "The introduction is out of order in the printed lesson and its heading is missing. Compare with the book and put it right."
+   "note": "The introduction is out of order in the printed lesson and its heading is missing. Compare with the book and put it right. The missing opening was put back from the Yorùbá edition.",
+   "fixed": true
   },
   {
    "date": "2027-04-06",
    "lang": "both",
    "kind": "verse-differs",
-   "note": "Key verse number differs: English \"V. 24\", Yorùbá \"none printed\"",
-   "page": 83
+   "note": "Key verse number differs: English \"V. 24\", Yorùbá \"none printed\" The Yorùbá page now gives the verse number.",
+   "page": 83,
+   "fixed": true
   },
   {
    "date": "2027-04-09",
@@ -328,21 +340,23 @@
    "date": "2027-04-25",
    "lang": "both",
    "kind": "lesson-reading",
-   "note": "Devotional reading differs: English \"Psalm 118:15–29\", Yorùbá \"Saamu 11:15–29\"",
-   "page": 93
+   "note": "Devotional reading differs: English \"Psalm 118:15–29\", Yorùbá \"Saamu 11:15–29\" Both now read Psalm 118:15–29.",
+   "page": 93,
+   "fixed": true
   },
   {
    "date": "2027-05-07",
    "lang": "both",
    "kind": "verse-differs",
-   "note": "Key verse number differs: English \"V. 48\", Yorùbá \"none printed\"",
-   "page": 107
+   "note": "Key verse number differs: English \"V. 48\", Yorùbá \"none printed\" The Yorùbá page now gives the verse number.",
+   "page": 107,
+   "fixed": true
   },
   {
    "date": "2027-05-09",
    "lang": "both",
    "kind": "lesson-hymn",
-   "note": "Hymn number differs: English 563, Yorùbá 568.",
+   "note": "Hymn number differs: English 563, Yorùbá 568. The site shows 563.",
    "page": 104
   },
   {
@@ -365,8 +379,9 @@
    "date": "2027-05-09",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 3 in the KJV (57% of the words). Another translation may have been used.",
-   "page": 108
+   "note": "Key verse does not match V. 3 in the KJV (57% of the words). Another translation may have been used. The words are Ezekiel 43:4; the reference now says so.",
+   "page": 108,
+   "fixed": true
   },
   {
    "date": "2027-05-19",
@@ -380,8 +395,9 @@
    "date": "2027-05-30",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 4 in the KJV (19% of the words). Another translation may have been used.",
-   "page": 124
+   "note": "Key verse does not match V. 4 in the KJV (19% of the words). Another translation may have been used. The words are Hebrews 11:4; the reference now says so.",
+   "page": 124,
+   "fixed": true
   },
   {
    "date": "2027-05-31",
@@ -403,8 +419,9 @@
    "date": "2027-06-06",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 13 in the KJV (58% of the words). Another translation may have been used.",
-   "page": 130
+   "note": "Key verse does not match V. 13 in the KJV (58% of the words). Another translation may have been used. The words are Genesis 9:11 and 13; the reference now says so.",
+   "page": 130,
+   "fixed": true
   },
   {
    "date": "2027-06-07",
@@ -466,36 +483,41 @@
    "date": "2027-06-16",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 6 in the KJV (60% of the words). Another translation may have been used.",
-   "page": 140
+   "note": "Key verse does not match V. 6 in the KJV (60% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 140,
+   "fixed": true
   },
   {
    "date": "2027-06-18",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 12 in the KJV (34% of the words). The words match Genesis 26:2.",
-   "page": 141
+   "note": "Key verse does not match V. 12 in the KJV (34% of the words). The words match Genesis 26:2. The reference now reads Genesis 26:2.",
+   "page": 141,
+   "fixed": true
   },
   {
    "date": "2027-06-20",
    "lang": "both",
    "kind": "lesson-reading",
-   "note": "Devotional reading differs: English \"Genesis 26:12–23\", Yorùbá \"Róòmù 4:1–15\"",
-   "page": 139
+   "note": "Devotional reading differs: English \"Genesis 26:12–23\", Yorùbá \"Róòmù 4:1–15\" The Yorùbá heading had been copied from the week before; it now matches the lesson (Genesis 26).",
+   "page": 139,
+   "fixed": true
   },
   {
    "date": "2027-06-20",
    "lang": "both",
    "kind": "lesson-reading",
-   "note": "Background differs: English \"Genesis 26:12–23\", Yorùbá \"Gẹ́nẹ́sísì 22:1–19\"",
-   "page": 139
+   "note": "Background differs: English \"Genesis 26:12–23\", Yorùbá \"Gẹ́nẹ́sísì 22:1–19\" The Yorùbá heading had been copied from the week before; it now matches the lesson (Genesis 26).",
+   "page": 139,
+   "fixed": true
   },
   {
    "date": "2027-06-20",
    "lang": "both",
    "kind": "lesson-reading",
-   "note": "Scripture differs: English \"Genesis 26:24–33\", Yorùbá \"Gẹ́nẹ́sísì 22:1–14\"",
-   "page": 139
+   "note": "Scripture differs: English \"Genesis 26:24–33\", Yorùbá \"Gẹ́nẹ́sísì 22:1–14\" The Yorùbá heading had been copied from the week before; it now matches the lesson (Genesis 26).",
+   "page": 139,
+   "fixed": true
   },
   {
    "date": "2027-06-20",
@@ -541,15 +563,17 @@
    "date": "2027-07-05",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 12 in the KJV (56% of the words). Another translation may have been used.",
-   "page": 158
+   "note": "Key verse does not match V. 12 in the KJV (56% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 158,
+   "fixed": true
   },
   {
    "date": "2027-07-06",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 1 in the KJV (53% of the words). Another translation may have been used.",
-   "page": 159
+   "note": "Key verse does not match V. 1 in the KJV (53% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 159,
+   "fixed": true
   },
   {
    "date": "2027-07-07",
@@ -563,15 +587,17 @@
    "date": "2027-07-08",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 4 in the KJV (33% of the words). Another translation may have been used.",
-   "page": 160
+   "note": "Key verse does not match V. 4 in the KJV (33% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 160,
+   "fixed": true
   },
   {
    "date": "2027-07-11",
    "lang": "both",
    "kind": "lesson-hymn",
-   "note": "Hymn number differs: English 47, Yorùbá 377.",
-   "page": 158
+   "note": "Hymn number differs: English 47, Yorùbá 377. The site shows 47, a hymn for the Lord’s Day.",
+   "page": 158,
+   "fixed": true
   },
   {
    "date": "2027-07-12",
@@ -585,64 +611,73 @@
    "date": "2027-07-14",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V.1 in the KJV (56% of the words). Another translation may have been used.",
-   "page": 165
+   "note": "Key verse does not match V.1 in the KJV (56% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 165,
+   "fixed": true
   },
   {
    "date": "2027-07-18",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 17 in the KJV (42% of the words). Another translation may have been used.",
-   "page": 167
+   "note": "Key verse does not match V. 17 in the KJV (42% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 167,
+   "fixed": true
   },
   {
    "date": "2027-07-24",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 37 in the KJV (52% of the words). Another translation may have been used.",
-   "page": 172
+   "note": "Key verse does not match V. 37 in the KJV (52% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 172,
+   "fixed": true
   },
   {
    "date": "2027-07-25",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 4 in the KJV (55% of the words). Another translation may have been used.",
-   "page": 173
+   "note": "Key verse does not match V. 4 in the KJV (55% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 173,
+   "fixed": true
   },
   {
    "date": "2027-07-26",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 9 in the KJV (54% of the words). Another translation may have been used.",
-   "page": 176
+   "note": "Key verse does not match V. 9 in the KJV (54% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 176,
+   "fixed": true
   },
   {
    "date": "2027-07-29",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 4 in the KJV (44% of the words). Another translation may have been used.",
-   "page": 177
+   "note": "Key verse does not match V. 4 in the KJV (44% of the words). Another translation may have been used. The words are verses 3–4; the reference now says so.",
+   "page": 177,
+   "fixed": true
   },
   {
    "date": "2027-08-08",
    "lang": "both",
    "kind": "lesson-reading",
-   "note": "Devotional reading differs: English \"Psalm 139:13–24\", Yorùbá \"\"",
-   "page": 182
+   "note": "Devotional reading differs: English \"Psalm 139:13–24\", Yorùbá \"\" The Yorùbá lines had slipped down by one; they now match the English.",
+   "page": 182,
+   "fixed": true
   },
   {
    "date": "2027-08-08",
    "lang": "both",
    "kind": "lesson-reading",
-   "note": "Background differs: English \"Romans 12:1–21\", Yorùbá \"Sáàmù 139:13–24\"",
-   "page": 182
+   "note": "Background differs: English \"Romans 12:1–21\", Yorùbá \"Sáàmù 139:13–24\" The Yorùbá lines had slipped down by one; they now match the English.",
+   "page": 182,
+   "fixed": true
   },
   {
    "date": "2027-08-08",
    "lang": "both",
    "kind": "lesson-reading",
-   "note": "Scripture differs: English \"1 Corinthians 6:12–16; 1 Corinthians 6:17–20\", Yorùbá \"Róòmù 12:1–21\"",
-   "page": 182
+   "note": "Scripture differs: English \"1 Corinthians 6:12–16; 1 Corinthians 6:17–20\", Yorùbá \"Róòmù 12:1–21\" The Yorùbá lines had slipped down by one; they now match the English.",
+   "page": 182,
+   "fixed": true
   },
   {
    "date": "2027-08-26",
@@ -752,8 +787,9 @@
    "date": "2027-09-15",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 3 in the KJV (56% of the words). Another translation may have been used.",
-   "page": 216
+   "note": "Key verse does not match V. 3 in the KJV (56% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 216,
+   "fixed": true
   },
   {
    "date": "2027-09-16",
@@ -775,8 +811,9 @@
    "date": "2027-09-19",
    "lang": "en",
    "kind": "lesson-hymn",
-   "note": "More than one hymn number printed: \"SEPTEMBER 19, 2027 – SUNDAY SCHOOL LESSON – HOG:: 130. 190\"",
-   "page": 218
+   "note": "More than one hymn number printed: \"SEPTEMBER 19, 2027 – SUNDAY SCHOOL LESSON – HOG:: 130. 190\" The site shows 130, as in the Yorùbá edition; 190 is the hymn of the week before.",
+   "page": 218,
+   "fixed": true
   },
   {
    "date": "2027-09-19",
@@ -854,8 +891,9 @@
    "date": "2027-10-14",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 8 in the KJV (35% of the words). Another translation may have been used.",
-   "page": 240
+   "note": "Key verse does not match V. 8 in the KJV (35% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 240,
+   "fixed": true
   },
   {
    "date": "2027-10-24",
@@ -877,36 +915,41 @@
    "date": "2027-10-25",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match Vs. 17–18 in the KJV (37% of the words). Another translation may have been used.",
-   "page": 249
+   "note": "Key verse does not match Vs. 17–18 in the KJV (37% of the words). Another translation may have been used. The verse had run into the message; the site now shows Matthew 10:19–20 and the lines are back in the message.",
+   "page": 249,
+   "fixed": true
   },
   {
    "date": "2027-10-26",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V, 28 in the KJV (56% of the words). Another translation may have been used.",
-   "page": 249
+   "note": "Key verse does not match V, 28 in the KJV (56% of the words). Another translation may have been used. The verse was printed twice; the site shows it once.",
+   "page": 249,
+   "fixed": true
   },
   {
    "date": "2027-10-27",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 7 in the KJV (40% of the words). Another translation may have been used.",
-   "page": 250
+   "note": "Key verse does not match V. 7 in the KJV (40% of the words). Another translation may have been used. \"succ eed\" now reads \"succeed\".",
+   "page": 250,
+   "fixed": true
   },
   {
    "date": "2027-10-29",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 17 in the KJV (20% of the words). Another translation may have been used.",
-   "page": 251
+   "note": "Key verse does not match V. 17 in the KJV (20% of the words). Another translation may have been used. The words are verses 17–18; the reference now says so.",
+   "page": 251,
+   "fixed": true
   },
   {
    "date": "2027-10-30",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V.2 in the KJV (43% of the words). Another translation may have been used.",
-   "page": 251
+   "note": "Key verse does not match V.2 in the KJV (43% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 251,
+   "fixed": true
   },
   {
    "date": "2027-10-31",
@@ -936,8 +979,9 @@
    "date": "2027-11-12",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 11 in the KJV (50% of the words). Another translation may have been used.",
-   "page": 262
+   "note": "Key verse does not match V. 11 in the KJV (50% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 262,
+   "fixed": true
   },
   {
    "date": "2027-11-15",
@@ -951,49 +995,56 @@
    "date": "2027-11-15",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 8 in the KJV (43% of the words). Another translation may have been used.",
-   "page": 267
+   "note": "Key verse does not match V. 8 in the KJV (43% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 267,
+   "fixed": true
   },
   {
    "date": "2027-11-17",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match Vs. 2–4 in the KJV (50% of the words). Another translation may have been used.",
-   "page": 268
+   "note": "Key verse does not match Vs. 2–4 in the KJV (50% of the words). Another translation may have been used. The words are verses 3–4; the reference now says so.",
+   "page": 268,
+   "fixed": true
   },
   {
    "date": "2027-11-18",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 1 in the KJV (60% of the words). Another translation may have been used.",
-   "page": 268
+   "note": "Key verse does not match V. 1 in the KJV (60% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 268,
+   "fixed": true
   },
   {
    "date": "2027-11-19",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 1 in the KJV (30% of the words). Another translation may have been used.",
-   "page": 269
+   "note": "Key verse does not match V. 1 in the KJV (30% of the words). Another translation may have been used. Checked: the verse and reference are right; wording kept as printed.",
+   "page": 269,
+   "fixed": true
   },
   {
    "date": "2027-11-21",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 7 in the KJV (28% of the words). Another translation may have been used.",
-   "page": 270
+   "note": "Key verse does not match V. 7 in the KJV (28% of the words). Another translation may have been used. The words are Psalm 139:7; the reference now says so.",
+   "page": 270,
+   "fixed": true
   },
   {
    "date": "2027-11-28",
    "lang": "en",
    "kind": "verse-mismatch",
-   "note": "Key verse does not match V. 12 in the KJV (20% of the words). Another translation may have been used.",
-   "page": 275
+   "note": "Key verse does not match V. 12 in the KJV (20% of the words). Another translation may have been used. The words are Ezekiel 37:12; the reference now says so.",
+   "page": 275,
+   "fixed": true
   },
   {
    "date": "2027-12-12",
    "lang": "en",
    "kind": "lesson-text",
-   "note": "This lesson has no closing prayer in the English book."
+   "note": "This lesson has no closing prayer in the English book. The prayer was translated from the Yorùbá edition.",
+   "fixed": true
   },
   {
    "date": "2027-12-14",
