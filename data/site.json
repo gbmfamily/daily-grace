@@ -5,30 +5,53 @@
   "siteUrl": "https://dailygrace.gbmfamily.org",
   "churchUrl": "https://gbmfamily.org",
   "description": "The Grace Bible Mission daily devotional, in English and Yorùbá: a reading, a key verse and a prayer for every day of the year, with the weekly Sunday School lesson and a Bible in One Year plan. Free to read.",
-  "churchNav": [
+  "menu": [
     {
-      "label": "Home",
-      "url": "https://gbmfamily.org/"
-    },
-    {
-      "label": "About",
-      "url": "https://gbmfamily.org/about/"
-    },
-    {
-      "label": "Assemblies",
-      "url": "https://gbmfamily.org/assemblies/"
-    },
-    {
-      "label": "Fellowships",
-      "url": "https://gbmfamily.org/fellowships/"
+      "label": "Our Church",
+      "links": [
+        {
+          "label": "About GBM",
+          "url": "https://gbmfamily.org/about/"
+        },
+        {
+          "label": "Pastors & Leaders",
+          "url": "https://gbmfamily.org/people/"
+        },
+        {
+          "label": "Assemblies",
+          "url": "https://gbmfamily.org/assemblies/"
+        },
+        {
+          "label": "Fellowships",
+          "url": "https://gbmfamily.org/fellowships/"
+        }
+      ]
     },
     {
       "label": "Programmes",
-      "url": "https://gbmfamily.org/programmes/"
+      "links": [
+        {
+          "label": "All programmes",
+          "url": "https://gbmfamily.org/programmes/"
+        },
+        {
+          "label": "Church calendar",
+          "url": "https://gbmfamily.org/calendar/"
+        }
+      ]
     },
     {
-      "label": "Calendar",
-      "url": "https://gbmfamily.org/calendar/"
+      "label": "Resources",
+      "links": [
+        {
+          "label": "Hymns",
+          "url": "https://hymns.gbmfamily.org/"
+        },
+        {
+          "label": "Daily Grace",
+          "url": "https://dailygrace.gbmfamily.org/"
+        }
+      ]
     }
   ],
   "visitUs": {

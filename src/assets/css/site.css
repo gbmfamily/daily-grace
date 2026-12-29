@@ -31,17 +31,12 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.1
 :root[data-lang="en"] .yo, :root[data-lang="yo"] .en, :root[data-lang="both"] .ui .yo { display: none; }
 
 /* ── Church bar (as on gbmfamily.org) ── */
-.church { background: var(--navy); position: relative; }
+.church { background: var(--navy); position: relative; z-index: 70; }
 .church::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: linear-gradient(90deg, #e84118 0 60%, #0043a8 60% 85%, #7ab317 85%); }
 .church-in { max-width: 1180px; margin: 0 auto; padding: 0 18px; height: 60px; display: flex; align-items: center; gap: 12px; }
 .church .home { display: flex; align-items: center; gap: 10px; color: #fff; font: 800 1.08rem var(--display); text-transform: uppercase; letter-spacing: .05em; }
 .church .home img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--red); background: #fff; }
-.church nav { margin-left: auto; display: flex; gap: 2px; }
-.church nav a { color: rgba(255,255,255,.82); font-weight: 600; font-size: .86rem; padding: 10px; } .church nav a:hover, .church nav a.is-on { color: #fff; } .church nav a.is-on { box-shadow: inset 0 -2px var(--red); }
-.menu-btn { display: none; margin-left: auto; width: 44px; height: 44px; color: #fff; place-items: center; margin-right: -10px; }
-.menu { background: var(--navy); padding: 4px 18px 16px; } .menu a { display: block; color: #fff; padding: 12px 0; font-weight: 600; border-top: 1px solid rgba(255,255,255,.1); }
-.church nav a, .church .home { white-space: nowrap; }
-@media (max-width: 980px) { .church nav { display: none; } .menu-btn { display: grid; } }
+.church .home { white-space: nowrap; }
 
 /* ── Daily Grace bar ── */
 .bar { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -167,3 +162,47 @@ footer { background: #0a1522; color: rgba(255,255,255,.75); border-top: 4px soli
 /* ── Editions (only when there is more than one) ── */
 .years { display: flex; gap: 8px; margin: 18px 0 2px; } .years button { min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--soft); font: 700 1.2rem var(--display); color: var(--ink-2); } .years [aria-pressed="true"] { background: var(--royal); color: #fff; }
 .only { text-align: center; color: var(--ink-2); font-size: .92rem; margin-bottom: 18px; }
+
+/* ============================================================
+   COMPACT MAIN MENU
+   The same block is used on gbmfamily.org, hymns.gbmfamily.org and
+   dailygrace.gbmfamily.org: change it in all three together.
+   Wide screens: three groups that open. Phones: one short panel.
+   ============================================================ */
+.gm { margin-left: auto; }
+.gm ul, .gm-sheet ul { list-style: none; margin: 0; padding: 0; }
+.gm-list { display: flex; align-items: center; gap: 4px; }
+.gm-group { position: relative; }
+.gm-btn { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 8px 12px; border: 0; background: none; cursor: pointer; font-family: inherit; font-size: .8rem; font-weight: 600; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; color: rgba(255,255,255,.82); position: relative; transition: color .2s; }
+.gm-btn::before { content: ''; position: absolute; left: 12px; right: 12px; bottom: 5px; height: 2px; background: #e84118; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+.gm-btn:hover, .gm-btn.is-on, .gm-btn[aria-expanded="true"] { color: #fff; }
+.gm-btn:hover::before, .gm-btn.is-on::before, .gm-btn[aria-expanded="true"]::before { transform: scaleX(1); }
+.gm-btn svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.gm-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.gm-drop { position: absolute; top: 100%; left: 0; min-width: 212px; padding-top: var(--gm-gap, 8px) !important; visibility: hidden; opacity: 0; transform: translateY(-4px); transition: opacity .16s, transform .16s, visibility .16s; }
+.gm-btn[aria-expanded="true"] + .gm-drop { visibility: visible; opacity: 1; transform: none; }
+.gm-drop li { background: #0d1b2a; padding: 0 8px; border: solid rgba(255,255,255,.12); border-width: 0 1px; }
+.gm-drop li:first-child { padding-top: 8px; border-top-width: 1px; border-radius: 12px 12px 0 0; }
+.gm-drop li:last-child { padding-bottom: 8px; border-bottom-width: 1px; border-radius: 0 0 12px 12px; box-shadow: 0 18px 30px -8px rgba(0,0,0,.45); }
+.gm-drop li:only-child { border-radius: 12px; }
+.gm-drop a, .gm-sheet a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; font-size: .95rem; font-weight: 600; line-height: 1.25; letter-spacing: 0; text-transform: none; text-decoration: none; white-space: nowrap; color: rgba(255,255,255,.88); }
+.gm-drop a:hover, .gm-sheet a:hover { background: rgba(255,255,255,.1); color: #fff; }
+.gm-drop a[aria-current], .gm-sheet a[aria-current] { color: #fff; background: rgba(255,255,255,.12); }
+.gm-ext { margin-left: 6px; font-size: .8em; opacity: .7; }
+.gm a.gm-cta, .gm-sheet a.gm-cta { display: flex; align-items: center; justify-content: center; min-height: 40px; margin-left: 8px; padding: 8px 16px; border-radius: 8px; background: #e84118; color: #fff; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.gm a.gm-cta:hover, .gm-sheet a.gm-cta:hover { background: #c23010; color: #fff; }
+.gm-toggle { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 44px; height: 44px; flex-shrink: 0; margin-left: auto; margin-right: -10px; padding: 0; border: 0; background: none; cursor: pointer; }
+.gm-toggle span { width: 24px; height: 2px; border-radius: 2px; background: #fff; transition: transform .25s, opacity .25s; }
+.gm-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.gm-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.gm-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.gm-sheet { padding: 4px 14px 20px; background: #0d1b2a; border-top: 1px solid rgba(255,255,255,.08); max-height: calc(100vh - 60px); max-height: calc(100dvh - 60px); overflow-y: auto; }
+.gm-sheet[hidden] { display: none; }
+.gm-sheet p { margin: 12px 10px 2px; font-size: .78rem; font-weight: 700; line-height: 1.4; color: rgba(255,255,255,.62); }
+.gm-sheet ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; }
+.gm-sheet ul a { padding: 8px 10px; }
+.gm-sheet a.gm-cta { min-height: 46px; margin: 14px 10px 0; font-size: .9rem; }
+.gm :focus-visible, .gm-sheet :focus-visible, .gm-toggle:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+@media (max-width: 860px) { .gm { display: none; } .gm-toggle { display: flex; } }
+@media (min-width: 861px) { .gm-sheet { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gm-btn::before, .gm-btn svg, .gm-drop, .gm-toggle span { transition: none; } }
