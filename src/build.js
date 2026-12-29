@@ -43,7 +43,8 @@ const days = Object.keys(byDay).sort().map((d) => byDay[d]), lessons = Object.ke
 if (!days.length) throw new Error('No day has any text.');
 DG.YEARS = YEARS; DG.DATES = {}; days.forEach((x) => { DG.DATES[x.date] = 1; });
 DG.YEAR = DG.pickYear(DG.today()); const Y = DG.YEAR;
-const BASE = site.siteUrl.replace(/\/$/, ''), TODAY = new Date().toISOString().slice(0, 10);
+const BASE = site.siteUrl.replace(/\/$/, ''), CHURCH = require('./church.js')(site, read('data/church.json'), site.siteUrl.replace(/\/$/, '') + '/assets/img/logo-240.jpg'), // also fills in the address, email, phone and social links
+  TODAY = new Date().toISOString().slice(0, 10);
 const write = (rel, c) => { const p = path.join(OUT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, c); };
 const J = (v) => JSON.stringify(v) + '\n';
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -138,7 +139,6 @@ function both(p, yo) {
   if (!yo) return;
   DG.prefix = '/yo'; page(Object.assign({}, p, yo, { lang: 'yo', path: '/yo' + p.path, main: yoOnly(p.main()), twin: p.path })); DG.prefix = '';
 }
-const CHURCH = { '@type': 'Organization', '@id': site.churchUrl + '/#organization', name: site.church, url: site.churchUrl + '/', logo: BASE + '/assets/img/logo-240.jpg' };
 const crumbs = (...c) => ({ '@type': 'BreadcrumbList', itemListElement: c.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: BASE + p })) });
 const article = (o, pic, date) => Object.assign({ '@type': 'Article' }, o, { mainEntityOfPage: o.url, image: picture(pic).url, isAccessibleForFree: true, author: CHURCH, publisher: CHURCH }, date <= BUILT_FOR ? { datePublished: date } : {});
 const graph = (...g) => ({ '@context': 'https://schema.org', '@graph': g });

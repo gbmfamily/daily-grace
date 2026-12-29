@@ -3,7 +3,8 @@ name: Build and deploy
 on:
   push:
     branches: [main]
-  # Just after midnight in Nigeria, so the home page holds the new day's reading
+  # Just after midnight in Nigeria, so the home page holds the new day's reading.
+  # The same build picks up the church's contact details from gbmfamily.org (src/church.js)
   schedule:
     - cron: '7 23 * * *'
   workflow_dispatch:
